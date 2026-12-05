@@ -1,0 +1,37 @@
+# Stargate coaster set
+
+Gate-ring coaster, 116 mm across. The printed ring is open in the middle. It is laid upside down on a silicone mould (cast from a printed master) whose boss carries the ripples; tinted epoxy poured in from the back sets against them and locks into a groove. Turned over, the ripples are on top, and clear epoxy poured over them sets flat for the mug.
+Build guide, paint spec and costing are in [docs/build-guide.md](docs/build-guide.md), exported from the project doc "Stargate coaster set: design, build guide and costing". Version history is in [CHANGELOG.md](CHANGELOG.md).
+
+| File | What it is |
+|---|---|
+| `sg1_coaster.py` | The model. Parameter table at the top; run it to regenerate the STL, 3MF and `volumes.txt` |
+| `glyph_import.py`, `glyphs_show/`, `glyphs_show.json` | The 39 show glyphs: Commons images and the outlines made from them (see Credits) |
+| `render.py` | Previews, dimensioned drawing and glyph sheet in `previews/` |
+| `bambu3mf.py`, `bambu_project_settings.config` | Bambu Studio project writer and settings, from `tristancode/3d-print-settings` |
+| `cork_template.py` / `cork_template.svg` | A4 cutting template for the cork backing rings (114 mm outside, 88 mm inside) |
+| `sg1_coaster.stl` | One ring |
+| `mould_master.stl`, `mould_master.3mf` | Master for the silicone mould: rippled pit, lip seat and gate relief, with its own pouring box |
+| `sg1_coaster_single.3mf` | Bambu Studio project, one ring (test print) |
+| `sg1_coaster_plate_4.3mf` | Bambu Studio project, four rings on one plate |
+| `volumes.txt` | Sizes and epoxy and silicone volumes written by the model |
+| `previews/` | Renders, dimensioned drawing, mould section and glyph sheet |
+| `docs/build-guide.md` | Design, paint spec, build guide and costing |
+
+Needs Python 3 with `numpy shapely manifold3d scipy pillow matplotlib`:
+
+    uv run --with numpy,shapely,manifold3d python sg1_coaster.py
+    uv run --with numpy,shapely,manifold3d,scipy,pillow,matplotlib python render.py
+
+The saved 3MF settings are the PLA profile from 3d-print-settings: choose PETG and 0.12 mm layers before slicing.
+
+Print the mould master at 0.08 mm layers, then smooth the ripple floor (thin coat of fully cured epoxy or clear sealer) before casting silicone. Test a patch of silicone on the sealed master first: uncured epoxy, some paints and sulfur stop platinum silicone curing.
+
+## Credits
+
+The glyph outlines are traced from "Stargate SG·1 symbol 01.svg" to "39.svg" by SGC.Alex on Wikimedia Commons
+(for example https://commons.wikimedia.org/wiki/File:Stargate_SG%C2%B71_symbol_01.svg), licensed CC BY-SA 3.0
+(https://creativecommons.org/licenses/by-sa/3.0/). `glyphs_show/` holds Commons' PNG renders of those files.
+`glyphs_show.json` and the glyph shapes in the STL and 3MF files are adapted from them and shared under the same licence.
+Numbering follows the Commons files, placed clockwise from the top chevron with 01 (point of origin) at the top.
+Stargate is a trademark of MGM; this is a personal fan project.
