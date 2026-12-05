@@ -1,0 +1,8 @@
+Stargate coaster v4, ripple variant 'show': Show-style: uneven, off-centre, wobbly
+Mould master + box: 126 mm across, 12.7 mm tall, 79 cm3 solid (100 g PETG at 100%), 257638 triangles
+Ripple top: mean 2.60 mm, 1.86 to 3.20 mm (v4: 2.0 to 3.2)
+Wall height of the ripple top: 2.50 mm or more (groove top is 2.0 mm)
+Clear over the highest crest: 1.40 mm; thinnest tinted: 1.56 mm
+Tinted layer: 12.6 ml each, 101 ml for 8
+Clear to 4.6 mm: 10.8 ml each, 87 ml for 8
+Silicone per mould: 82 ml (fill the box to its rim)
