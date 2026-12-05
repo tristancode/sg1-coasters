@@ -2,6 +2,13 @@
 
 Only version 4 is in this repo. Versions 1 to 3 were never committed; they are summarised here from the build guide and project notes.
 
+## v4, show-style ripple variant (6 December 2026)
+
+- New mould master beside the existing one, `mould_master_show.stl` / `.3mf`, from `ripples_show.py`. Only the rippled end of the boss changes; the ring, lip seat, relief, box and build steps are the same.
+- Ripples like the show's event horizon: a main centre a little off the middle plus three weaker off-centre sources that interfere with it, spacing that widens outwards and wanders, rings that wobble off true circles, and crest height that varies around each ring. `SEED` gives a different pattern of the same kind.
+- Same limits as v4: mean 2.6 mm, crests no higher than 3.2 mm (1.4 mm of clear over them), troughs down to 1.86 mm (tinted at least 1.56 mm thick), at least 2.5 mm at the wall so the locking groove stays covered. Tinted 12.6 ml and clear 10.8 ml each, as before; about 82 ml of silicone.
+- Previews (`previews/ripples_compare.png`, `previews/preview_finished_show.png`) show the ripple layer in pearl/blue mica, chosen instead of transparent dye: it reads through sheen on the ripple slopes rather than depth of colour.
+
 ## v4 (1 December 2026), first commit
 
 - The tinted ripple layer is cast inside the ring: the ring is laid upside down on a silicone mould whose boss (0.2 mm oversize) carries the ripples, and the inner lip seals on the mould's flat rim. A 2.5 mm relief keeps the glyphs and chevrons off the silicone.

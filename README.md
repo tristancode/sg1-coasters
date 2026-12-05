@@ -12,16 +12,19 @@ Build guide, paint spec and costing are in [docs/build-guide.md](docs/build-guid
 | `cork_template.py` / `cork_template.svg` | A4 cutting template for the cork backing rings (114 mm outside, 88 mm inside) |
 | `sg1_coaster.stl` | One ring |
 | `mould_master.stl`, `mould_master.3mf` | Master for the silicone mould: rippled pit, lip seat and gate relief, with its own pouring box |
+| `ripples_show.py` | Show-style ripple variant: uneven, off-centre, wobbly ripples. Run it to regenerate the files below |
+| `mould_master_show.stl`, `mould_master_show.3mf`, `volumes_show.txt` | Mould master with the show-style ripples (same ring, steps and box as `mould_master`), and its volumes |
 | `sg1_coaster_single.3mf` | Bambu Studio project, one ring (test print) |
 | `sg1_coaster_plate_4.3mf` | Bambu Studio project, four rings on one plate |
 | `volumes.txt` | Sizes and epoxy and silicone volumes written by the model |
-| `previews/` | Renders, dimensioned drawing, mould section and glyph sheet |
+| `previews/` | Renders, dimensioned drawing, mould section and glyph sheet; `ripples_compare.png` and `preview_finished_show.png` for the show-style variant |
 | `docs/build-guide.md` | Design, paint spec, build guide and costing |
 
 Needs Python 3 with `numpy shapely manifold3d scipy pillow matplotlib`:
 
     uv run --with numpy,shapely,manifold3d python sg1_coaster.py
     uv run --with numpy,shapely,manifold3d,scipy,pillow,matplotlib python render.py
+    uv run --with numpy,shapely,manifold3d,scipy,pillow,matplotlib python ripples_show.py
 
 The saved 3MF settings are the PLA profile from 3d-print-settings: choose PETG and 0.12 mm layers before slicing.
 
