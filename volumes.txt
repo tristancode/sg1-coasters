@@ -1,0 +1,8 @@
+Stargate coaster v4
+Size: 116.8 x 116.6 x 7.8 mm, 24722 triangles
+Solid volume: 30.9 cm3 (100% infill: 39 g PETG, 38 g PLA)
+Opening: 83 mm, see-through
+Tinted layer, cast in the ring upside down: 0.3 to 2.6 mm, ripples +/-0.6 on top; 12.6 ml each, 101 ml for 8
+Clear over the ripples to 4.6 mm: 10.8 ml each, 87 ml for 8
+Mould master + box: 126 mm across, 77 cm3 solid (98 g PETG at 100%)
+Silicone per mould: 80 ml (fill the box to its rim)
