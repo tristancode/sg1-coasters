@@ -2,6 +2,11 @@
 
 Only version 4 is in this repo. Versions 1 to 3 were never committed; they are summarised here from the build guide and project notes.
 
+## Non-slip base (7 December 2026)
+
+- The cork ring is replaced by 4 clear self-stick rubber pads (Scotch SP950, 12.7 mm) under the gate at 12, 3, 6 and 9 o'clock, 8 mm in from the edge, so the coaster doesn't slide. Cork template kept as an option.
+- Costing A$260.98 for 8 (was A$258.98): 2 packs of pads from Kmart (A$17.00) instead of the cork sheets (A$15.00).
+
 ## v4 (1 December 2026), first commit
 
 - The tinted ripple layer is cast inside the ring: the ring is laid upside down on a silicone mould whose boss (0.2 mm oversize) carries the ripples, and the inner lip seals on the mould's flat rim. A 2.5 mm relief keeps the glyphs and chevrons off the silicone.
