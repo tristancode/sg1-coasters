@@ -2,6 +2,11 @@
 
 Only version 4 is in this repo. Versions 1 to 3 were never committed; they are summarised here from the build guide and project notes.
 
+## Holder (7 December 2026)
+
+- New upright display rack for the 8 coasters (holder.py, holder.stl, holder.3mf): curved cradle, fins on the outer gate band only, coasters lean back 10° and step up towards the back, ramp at the front, Abydos address on the plinth sides.
+- Slots sized for a flat cork backing up to 3.5 mm (Charlimit prefers flat cork to rubber pads), checked in the model against 8 placed coasters.
+
 ## v4 (1 December 2026), first commit
 
 - The tinted ripple layer is cast inside the ring: the ring is laid upside down on a silicone mould whose boss (0.2 mm oversize) carries the ripples, and the inner lip seals on the mould's flat rim. A 2.5 mm relief keeps the glyphs and chevrons off the silicone.

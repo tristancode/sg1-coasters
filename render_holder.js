@@ -1,0 +1,73 @@
+// Previews of the coaster holder, rendered with three.js in headless Chromium.
+//   previews/holder_with_coasters.png   the 8 coasters in the holder, from the front
+//   previews/holder_empty.png           the holder alone, showing the fins, ramp and glyph row
+//   previews/holder_side.png            side view: the lean and the step up towards the back
+// Run after holder.py:  npm install three playwright  (once), then  node render_holder.js
+const fs = require('fs'), path = require('path');
+const { chromium } = require('playwright');
+const HERE = __dirname;
+const THREE_DIR = path.dirname(path.dirname(require.resolve('three', { paths: [HERE, process.cwd(), '/tmp/r3'] })));
+
+const COL = { holder: 0x4b5153, ring: 0x5d6466, cork: 0xb08a5a, epoxy: 0x2f7fd8, bg: 0xecebe6 };
+const VIEWS = [
+  { file: 'holder_with_coasters.png', meshes: ['holder', 'coasters', 'cork', 'epoxy'], cam: [-260, -200, 190], look: [75, 0, 55] },
+  { file: 'holder_empty.png', meshes: ['holder'], cam: [-170, -190, 150], look: [70, 0, 20] },
+  { file: 'holder_side.png', meshes: ['holder', 'coasters', 'cork', 'epoxy'], cam: [75, -380, 70], look: [75, 0, 70], ortho: 105 },
+];
+
+const page_html = `<!DOCTYPE html><html><body style="margin:0">
+<script type="importmap">{"imports":{"three":"http://local/three/build/three.module.js","three/addons/":"http://local/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+window.render = async (view, col) => {
+  const W = 1600, H = 1200;
+  const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  r.setSize(W, H); r.setPixelRatio(1); document.body.innerHTML = ''; document.body.appendChild(r.domElement);
+  r.shadowMap.enabled = true;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(col.bg);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8478, 1.6));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(-150, -250, 400); scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.6); fill.position.set(300, 200, 150); scene.add(fill);
+  const loader = new STLLoader();
+  for (const name of view.meshes) {
+    const url = name === 'holder' ? 'http://local/mesh/holder.stl' : 'http://local/mesh/_mesh/' + name + '.stl';
+    const g = await loader.loadAsync(url); g.computeVertexNormals();
+    const m = name === 'epoxy'
+      ? new THREE.MeshPhysicalMaterial({ color: col.epoxy, transparent: true, opacity: 0.55, roughness: 0.05, metalness: 0, clearcoat: 1 })
+      : new THREE.MeshStandardMaterial({ color: col[name === 'coasters' ? 'ring' : name], roughness: name === 'cork' ? 0.95 : 0.6, metalness: name === 'cork' ? 0 : 0.15, flatShading: name === 'holder' });
+    scene.add(new THREE.Mesh(g, m));
+  }
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), new THREE.MeshStandardMaterial({ color: 0xd8cbb4, roughness: 0.9 }));
+  floor.position.z = -0.05; scene.add(floor);
+  let cam;
+  if (view.ortho) { const h = view.ortho; cam = new THREE.OrthographicCamera(-h * W / H, h * W / H, h, -h, 1, 2000); }
+  else cam = new THREE.PerspectiveCamera(30, W / H, 1, 3000);
+  cam.up.set(0, 0, 1); cam.position.set(...view.cam); cam.lookAt(...view.look);
+  r.render(scene, cam);
+  return r.domElement.toDataURL('image/png');
+};
+window.ready = true;
+</script></body></html>`;
+
+(async () => {
+  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const page = await browser.newPage();
+  await page.route('http://local/**', route => {
+    const u = new URL(route.request().url());
+    let f;
+    if (u.pathname.startsWith('/three/')) f = path.join(THREE_DIR, u.pathname.slice(7));
+    else if (u.pathname.startsWith('/mesh/')) f = path.join(u.pathname === '/mesh/holder.stl' ? HERE : path.join(HERE, 'previews'), u.pathname.slice(6));
+    else if (u.pathname === '/') return route.fulfill({ body: page_html, contentType: 'text/html' });
+    route.fulfill({ body: fs.readFileSync(f), contentType: f.endsWith('.js') ? 'text/javascript' : 'application/octet-stream' });
+  });
+  page.on('console', m => { if (m.type() === 'error') console.error(m.text()); });
+  await page.goto('http://local/');
+  await page.waitForFunction('window.ready === true');
+  for (const v of VIEWS) {
+    const data = await page.evaluate(([v, c]) => window.render(v, c), [v, COL]);
+    fs.writeFileSync(path.join(HERE, 'previews', v.file), Buffer.from(data.split(',')[1], 'base64'));
+    console.log('previews/' + v.file);
+  }
+  await browser.close();
+})();
