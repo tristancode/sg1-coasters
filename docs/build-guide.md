@@ -116,13 +116,13 @@ Clean off strings, wash and dry. Prime, base, wash, drybrush, edge highlight and
 
 ## Holder
 
-An upright display rack for a set of 4 coasters; print two for all 8. Each coaster stands on edge in a curved cradle and leans back 15° against a thin fin, and the cradle rises towards the back so every gate shows over the one in front. There is a fin in front of the first coaster as well as behind each one, so with the lean none of them can tip forward or fall out. The fins only touch the outer gate band (more than 45 mm from the centre), so the see-through centres stay clear. A short ramp with raised treads leads up to the front gate, and both sides of the plinth carry the Abydos address (glyphs 27, 7, 15, 32, 12, 30 and the point of origin, as dialled in season 1, numbered as the Commons files).
+An upright display rack for a set of 4 coasters; print two for all 8. Each coaster stands on edge in a curved cradle and leans back 15° (top towards the back) against the fin behind it, and each slot sits 4 mm higher than the one in front so every gate shows over the one in front. Each slot's floor slopes down to the back, so the coaster's foot settles against the back fin. There is a fin in front of the first coaster as well as behind each one, so with the lean none of them can tip forward or fall out. The fins only touch the outer gate band (more than 45 mm from the centre), so the see-through centres stay clear. A short ramp with raised treads leads up to the front gate, and both sides of the plinth carry the Abydos address (glyphs 27, 7, 15, 32, 12, 30 and the point of origin, as dialled in season 1, numbered as the Commons files).
 
 | | Size | Notes |
 |---|---|---|
-| Holder | about 97 × 101 × 79 mm | Prints flat on its base, no supports |
+| Holder | about 116 × 101 × 71 mm | Prints flat on its base, no supports |
 | Slots | 4 × 12.5 mm, fins 2.4 mm, front and back fins 3.2 mm | Fits a 7.8 mm coaster plus a flat cork backing up to 3.5 mm, with 1.2 mm play |
-| With coasters | about 129 mm tall at the front, 141 mm at the back | |
+| With coasters | about 124 mm tall at the front, 136 mm at the back | |
 
 The model (holder.py) checks the fit: it places 4 coasters, each with a 114/88 mm cork ring 3.5 mm thick, in the slots and confirms none of them touches the holder (holder.txt).
 

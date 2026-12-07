@@ -2,8 +2,8 @@
 """
 Stargate coaster holder: a display rack for a set of 4 coasters (print two for 8), standing up like gates.
 
-The coasters stand on edge in a curved cradle, leaning back 15 degrees against thin fins, and step up
-towards the back so every gate shows over the one in front. The fins only touch the outer gate band
+The coasters stand on edge in a curved cradle, leaning back 15 degrees (tops towards the back) against
+thin fins, and each slot is set higher than the one in front so every gate shows over the one in front. The fins only touch the outer gate band
 (r > 45 mm), so the see-through centre stays clear. A full fin in front of the first coaster
 as well as behind each one, plus the lean, keeps them from tipping forward.
 A short ramp runs up to the front gate, and the plinth sides carry the Abydos address in the show glyphs.
@@ -38,7 +38,8 @@ SLOT      = 12.5         # gap between fins: 7.8 + 3.5 cork + 1.2 play
 FIN_T     = 2.4          # fin thickness (6 lines of a 0.4 mm nozzle)
 BACK_T    = 3.2          # back fin
 FRONT_T   = 3.2          # front fin: same shape as the others, so the front coaster can't tip out
-TILT      = 15.0         # coasters lean back this far (deg); the cradle rises towards the back as a result
+TILT      = 15.0         # coasters lean back this far (deg): tops towards the back
+STEP      = 4.0          # each slot's cradle floor sits this much higher than the one in front
 CRADLE_R  = 59.4         # cradle radius: coaster + 0.8 play
 FIN_IN    = 45.0         # fins reach in to this radius (glyph track starts at 43, see-through at 41.5)
 FIN_ANG   = 70.0         # fins span +/- this angle from the bottom of the coaster (up to 44 mm high at the sides)
@@ -79,11 +80,16 @@ def to_cs(geom):
     return CrossSection(contours, FillRule.EvenOdd)
 
 
-def in_frame(m):
-    """Slot frame -> world. Slot frame: u along the stack (front to back), y across, w up the coaster
-    face, with w = 0 at the bottom of the cradle and u = 0 at the front of the front fin.
-    The frame is tilted back by TILT and lifted so the front of the cradle floor is FLOOR0 above the plinth."""
-    return m.rotate([0, -TILT, 0]).translate([0, 0, PLINTH_H + FLOOR0])
+def in_frame(m, i):
+    """Slot frame of slot i -> world. Slot frame: u along the stack (front to back), y across, w up the
+    coaster face, with w = 0 at the bottom of the cradle and u = 0 at the front of the front fin.
+    The frame is rotated so the coaster faces lean back by TILT (tops towards the back). On its own that
+    would make the cradle fall towards the back, so each slot is lifted by RISE more than the one in
+    front: the cradle floor steps up STEP per slot, and within a slot it slopes down to the back, so each
+    coaster's foot settles into the back of its slot."""
+    t = math.radians(TILT)
+    d = (STEP + (SLOT + FIN_T) * math.sin(t)) / math.cos(t)   # lift along w, so slot boundaries stay in one plane
+    return m.translate([0, 0, i * d]).rotate([0, TILT, 0]).translate([0, 0, PLINTH_H + FLOOR0])
 
 
 def yw_prism(geom, u0, u1):
@@ -152,31 +158,42 @@ def ramp(x_front):
     return Manifold.batch_boolean([r] + treads, 0)
 
 
+def slot_range(i):
+    """u range of slot i's own block: its front fin (or the front fin) to the back of the slot."""
+    u0 = 0.0 if i == 0 else slot_u(i) - FIN_T
+    u1 = slot_u(i) + SLOT + (BACK_T if i == N_SLOT - 1 else 0.0)
+    return u0, u1
+
+
 def build():
-    # cradle block in the slot frame, then tilted; hull it down to the bed so it is solid underneath
-    blk = Manifold.cube([L_STACK, W, CRADLE_H + 30]).translate([0, -W / 2, -30])
-    blk_top = chamfered_box(0, L_STACK, -W / 2, W / 2, -30, CRADLE_H, CHAMFER)
-    tilted = in_frame(blk_top)
-    lo = tilted.bounding_box()
-    x0, x1 = lo[0], lo[3]
-    plinth = chamfered_box(x0, x1, -W / 2, W / 2, 0, PLINTH_H, 0.0)
-    foot = Manifold.cube([x1 - x0 - 2 * FOOT, W - 2 * FOOT, FOOT]).translate([x0 + FOOT, -W / 2 + FOOT, 0])
-    base = Manifold.batch_hull([tilted, plinth.translate([0, 0, FOOT]), foot]) ^ Manifold.cube([1000, 1000, 1000]).translate([-500, -500, 0])
-    # cradle: cylinder coaxial with the coasters, along u
-    cyl = Manifold.cylinder(L_STACK + 40, CRADLE_R, CRADLE_R, SEG).rotate([0, 90, 0]).translate([-20, 0, CRADLE_R])
-    drain = Manifold.cube([L_STACK + 40, DRAIN_W, DRAIN_D * 2]).translate([-20, -DRAIN_W / 2, -DRAIN_D])
-    body = base - in_frame(cyl) - in_frame(drain)
-    # fins (between slots at the back and at the front)
-    adds = []
+    cut = Manifold.cube([1000, 1000, 1000]).translate([-500, -500, 0])
     fin = fin_shape(FIN_IN, FIN_ANG)
-    for i in range(1, N_SLOT):
-        u = slot_u(i) - FIN_T
-        adds.append(yw_prism(fin, u, u + FIN_T))
-    u = slot_u(N_SLOT) - FIN_T
-    adds.append(yw_prism(fin_shape(FIN_IN, FIN_ANG + 10), u, u + BACK_T))
-    adds.append(yw_prism(fin, 0, FRONT_T))
-    fins = in_frame(Manifold.batch_boolean(adds, 0)) ^ Manifold.cube([1000, W, 1000]).translate([-500, -W / 2, 0])
-    body = body + (fins - in_frame(drain))
+    # per slot: a block hulled down to the bed, minus its own cradle; then the fins
+    blocks, voids, fins = [], [], []
+    for i in range(N_SLOT):
+        u0, u1 = slot_range(i)
+        top = in_frame(chamfered_box(u0, u1, -W / 2, W / 2, -40, CRADLE_H, CHAMFER), i)
+        lo = top.bounding_box()
+        foot = Manifold.cube([lo[3] - lo[0], W, 0.1]).translate([lo[0], -W / 2, 0])
+        blocks.append(Manifold.batch_hull([top, foot]) ^ cut)
+        cyl = Manifold.cylinder(SLOT, CRADLE_R, CRADLE_R, SEG).rotate([0, 90, 0]).translate([slot_u(i), 0, CRADLE_R])
+        drain = Manifold.cube([SLOT + FIN_T + 0.2, DRAIN_W, DRAIN_D * 2]).translate([slot_u(i) - FIN_T - 0.1, -DRAIN_W / 2, -DRAIN_D])
+        voids.append((in_frame(cyl, i), in_frame(drain, i)))
+        fu = 0.0 if i == 0 else slot_u(i) - FIN_T
+        fins.append(in_frame(yw_prism(fin, fu, fu + (FRONT_T if i == 0 else FIN_T)), i))
+    fins.append(in_frame(yw_prism(fin_shape(FIN_IN, FIN_ANG + 10), slot_u(N_SLOT) - FIN_T,
+                                  slot_u(N_SLOT) - FIN_T + BACK_T), N_SLOT - 1))
+    body = Manifold.batch_boolean(blocks, 0)
+    x0, x1 = body.bounding_box()[0], body.bounding_box()[3]
+    plinth = chamfered_box(x0, x1, -W / 2, W / 2, FOOT, PLINTH_H, 0.0)
+    foot = Manifold.cube([x1 - x0 - 2 * FOOT, W - 2 * FOOT, FOOT]).translate([x0 + FOOT, -W / 2 + FOOT, 0])
+    body = Manifold.batch_boolean([body, plinth, foot], 0)
+    for cyl, drain in voids:
+        body = body - cyl - drain
+    finm = Manifold.batch_boolean(fins, 0) ^ Manifold.cube([1000, W, 1000]).translate([-500, -W / 2, 0])
+    for cyl, drain in voids:
+        finm = finm - cyl - drain
+    body = body + finm
     body = Manifold.batch_boolean([body] + glyph_rows(x0 + 4, x1 - 4), 0)
     body = body + ramp(x0)
     shift = -body.bounding_box()[0]
@@ -239,10 +256,10 @@ def main():
     disc = Manifold.cylinder(c.Z_CLEAR - c.Z_DISC_B, c.R_POOL + 0.1, c.R_POOL + 0.1, 120).translate([0, 0, c.Z_DISC_B])
     for i in range(N_SLOT):
         cst, pads = coaster_in_slot(i, coaster)
-        cst = in_frame(cst).translate([shift, 0, 0]); pads = in_frame(pads).translate([shift, 0, 0])
+        cst = in_frame(cst, i).translate([shift, 0, 0]); pads = in_frame(pads, i).translate([shift, 0, 0])
         hit = (m ^ (cst + pads)).volume()
         hits.append(hit); placed_all.append(cst); corks.append(pads)
-        discs.append(in_frame(coaster_in_slot(i, disc)[0]).translate([shift, 0, 0]))
+        discs.append(in_frame(coaster_in_slot(i, disc)[0], i).translate([shift, 0, 0]))
     # meshes for render_holder.js (not for printing; git-ignored)
     md = os.path.join(_HERE, "previews", "_mesh"); os.makedirs(md, exist_ok=True)
     write_stl(os.path.join(md, "coasters.stl"), *mesh_arrays(Manifold.batch_boolean(placed_all, 0)), "coasters")
