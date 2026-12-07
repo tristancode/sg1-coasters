@@ -4,8 +4,8 @@ Only version 4 is in this repo. Versions 1 to 3 were never committed; they are s
 
 ## Non-slip base (7 December 2026)
 
-- The cork ring is replaced by 4 clear self-stick rubber pads (Scotch SP950, 12.7 mm) under the gate at 12, 3, 6 and 9 o'clock, 8 mm in from the edge, so the coaster doesn't slide. Cork template kept as an option.
-- Costing A$260.98 for 8 (was A$258.98): 2 packs of pads from Kmart (A$17.00) instead of the cork sheets (A$15.00).
+- The flat cork ring under the gate (114/88 mm) is confirmed as the non-slip base; rubber bumper pads were considered and dropped as not flat. Fitting steps add a surface wipe, glue for non-adhesive cork, and a slide check.
+- Costing A$243.98 for 8 (was A$258.98): the cork is already on hand.
 
 ## v4 (1 December 2026), first commit
 

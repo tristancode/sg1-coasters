@@ -4,9 +4,9 @@ Exported 5 December 2026 from the project doc (revision 43, written 21 November 
 
 ## Summary
 
-Version 4, 2 December 2026. Each coaster is a 116 mm 3D-printed gate ring, the same size as the 2009 QMx set, painted as a weathered gate with glowing chevrons and carrying the 39 glyphs from the show. The middle is **see-through**: a lightly tinted blue epoxy layer with the ripples on its **top** face, sealed under clear epoxy that sets flat for the mug. The tinted layer is cast inside the ring itself, with the ring upside down on a silicone mould, so it fits the opening exactly and locks into it. Four clear rubber pads under the gate stop it sliding on the table.
+Version 4, 2 December 2026. Each coaster is a 116 mm 3D-printed gate ring, the same size as the 2009 QMx set, painted as a weathered gate with glowing chevrons and carrying the 39 glyphs from the show. The middle is **see-through**: a lightly tinted blue epoxy layer with the ripples on its **top** face, sealed under clear epoxy that sets flat for the mug. The tinted layer is cast inside the ring itself, with the ring upside down on a silicone mould, so it fits the opening exactly and locks into it. A flat cork ring under the gate is the non-slip base.
 
-Supplies for 8 cost **A$260.98 (A$32.62 per coaster)** plus delivery on the silicone kit, which I couldn't see. Versions 3 and 4 change no supplies, only how they're used. Add A$29.99 for a heat gun and A$10.40 for pearl powder if you want them.
+Supplies for 8 cost **A$243.98 (A$30.50 per coaster)**, using the cork you already have, plus delivery on the silicone kit, which I couldn't see. Versions 3 and 4 change no supplies, only how they're used. Add A$29.99 for a heat gun and A$10.40 for pearl powder if you want them.
 
 ![Finished coaster preview: painted gate ring with the show glyphs and orange chevrons around a see-through blue centre with ripple rings, over a timber table](../previews/preview_finished.png)
 
@@ -14,7 +14,7 @@ Supplies for 8 cost **A$260.98 (A$32.62 per coaster)** plus delivery on the sili
 
 | Layer, bottom to top | Height | What it is |
 | --- | --- | --- |
-| Non-slip pads | about 3 mm | 4 clear self-stick rubber pads, 12.7 mm, under the gate ring; they grip the table and lift the coaster so light gets under the centre |
+| Cork ring | about 2 mm | Self-adhesive cork, 114 mm outside, 88 mm inside; grips the table so the coaster doesn't slide, and lifts it so light gets under the centre |
 | Printed gate ring | 0 to 7.8 mm | PETG, painted, open in the middle, with a locking groove low in the inside wall |
 | Tinted layer | 0.3 to about 2.6 mm (13 ml) | Flat underneath, ripples ±0.6 mm on top; cast in the ring, so it fills the opening and the groove exactly |
 | Clear epoxy | to 4.6 mm (11 ml) | Fills over the ripples and sets flat and glossy, 1.4 mm below the inner lip |
@@ -51,7 +51,7 @@ There are two prints: the gate ring (8 of them, plus a test) and one mould maste
 
 ![Sheet of the 39 show glyphs as modelled, numbered 1 to 39](../previews/glyph_sheet.png)
 
-**Files** (in this repo; see the [README](../README.md)): sg1\_coaster.stl and the single and 4-up Bambu 3MF projects for the ring; mould\_master.stl and mould\_master.3mf; cork\_template.svg (optional cork rings, two 114/88 mm per A4 sheet); the source (sg1\_coaster.py, glyph\_import.py with the glyph images, render.py, bambu3mf.py); volumes.txt; and the previews.
+**Files** (in this repo; see the [README](../README.md)): sg1\_coaster.stl and the single and 4-up Bambu 3MF projects for the ring; mould\_master.stl and mould\_master.3mf; cork\_template.svg (two 114/88 mm rings per A4 sheet); the source (sg1\_coaster.py, glyph\_import.py with the glyph images, render.py, bambu3mf.py); volumes.txt; and the previews.
 
 ## Colour and paint spec
 
@@ -110,14 +110,15 @@ Clean off strings, wash and dry. Prime, base, wash, drybrush, edge highlight and
 
 ### 6. Back and finish
 
-1. Wipe the underside of the gate ring with isopropyl alcohol and let it dry, so the pads' adhesive holds.
-2. Stick 4 clear rubber pads under each ring at 12, 3, 6 and 9 o'clock, centred about 8 mm in from the outside edge (on the gate, clear of the see-through centre). Press each firmly for 30 seconds and leave them a day before use.
-3. Check it on a flat table: it shouldn't rock or slide. On glass or stone, wipe the pads clean if they lose grip; dust is what makes them slip.
-4. Leave the epoxy 7 days before hot drinks. Hand wash only, and keep out of direct sun to limit yellowing.
+1. Print cork\_template.svg at 100% (the check line should measure 100 mm) and cut 8 cork rings, 114 mm outside and 88 mm inside. Two fit on an A4 sheet.
+2. Wipe the underside of the gate ring with isopropyl alcohol and let it dry. Stick one cork ring under each, clear of the disc, and press under a book for an hour.
+3. If your cork isn't self-adhesive, use a thin, even coat of contact cement (such as Selleys Kwik Grip) or double-sided tape on the back of the ring, so it sits flat.
+4. Check it on a flat table: it shouldn't rock or slide. Cork grips timber and laminate well. If it slides on glass or stone, a light scuff of the cork with 400 sandpaper roughens it up.
+5. Leave the epoxy 7 days before hot drinks. Hand wash only, and keep out of direct sun to limit yellowing.
 
 ## Costing
 
-Everything for 8 coasters comes to **A$260.98, or A$32.62 per coaster**, in AUD including GST, from prices on each supplier's site on 21 and 22 November 2026 (pads 7 December 2026). Click and collect at the Canberra Bunnings, Officeworks and Kmart costs nothing and the Artko kit ships free. The silicone kit ships from Solid Solutions; its delivery charge only shows at checkout.
+Everything for 8 coasters comes to **A$243.98, or A$30.50 per coaster**, using the cork you already have, in AUD including GST, from prices on each supplier's site on 21 and 22 November 2026. Click and collect at the Canberra Bunnings, Officeworks and Spotlight costs nothing and the Artko kit ships free. The silicone kit ships from Solid Solutions; its delivery charge only shows at checkout.
 
 | Item | Qty | Price (A$) | Total (A$) | Where |
 | --- | --- | --- | --- | --- |
@@ -131,12 +132,11 @@ Everything for 8 coasters comes to **A$260.98, or A$32.62 per coaster**, in AUD 
 | FolkArt Brushed Metallics Silver | 1 | 5.00 | 5.00 | [Officeworks](https://officeworks.com.au/shop/officeworks/p/folkart-brushed-metallics-acrylic-paint-silver-fa5111), in store |
 | Warhammer Colour Dry Brush Medium | 1 | 14.00 | 14.00 | [Games Workshop](https://www.warhammer.com/en-AU/plp?search=drybrush) or a hobby shop |
 | Warhammer Colour Layer Brush Small | 1 | 11.00 | 11.00 | [Games Workshop](https://www.warhammer.com/en-AU/plp?search=layer%20brush) |
-| Scotch Self-Stick Rubber Pads, clear 12.7 mm (SP950), 20 pack: 4 per coaster, 9 coasters | 2 | 8.50 | 17.00 | [Kmart](https://www.kmart.com.au/product/scotch-self-stick-rubber-pads-clear-20-pack-110148461/) |
+| Shamrock Naturals Adhesive Cork Sheets A4, 10 pack (not needed: you have cork) | 0 | 15.00 | 0.00 | [Spotlight](https://www.spotlightstores.com/en-au/p/shamrock-naturals-adhesive-cork-sheets-10-pack/BP80672400-natural) |
 | Sabco nitrile gloves, 100 pack | 1 | 15.75 | 15.75 | [Bunnings](https://www.bunnings.com.au/search/products?q=nitrile%20gloves) |
 | Rocket 400/600 wet-and-dry sheets, 6 pack | 1 | 7.29 | 7.29 | [Bunnings](https://www.bunnings.com.au/rocket-400-600-wet-dry-sanding-sheets-6-pack_p0528064) |
 | PETG filament: 9 rings at about 39 g, master 58 g, spare | 450 g | 20.00/kg | 9.00 | Costed at A$20/kg per your guide |
-| **Total** |  |  | **260.98** | A$32.62 per coaster, plus silicone delivery |
-| Optional instead of the pads: Shamrock Naturals Adhesive Cork Sheets A4, 10 pack (grips less on glass and stone) | 1 | 15.00 | 15.00 | [Spotlight](https://www.spotlightstores.com/en-au/p/shamrock-naturals-adhesive-cork-sheets-10-pack/BP80672400-natural) |
+| **Total** |  |  | **243.98** | A$30.50 per coaster, plus silicone delivery |
 | Optional: Practa Dual Temp Craft Heat Gun | 1 | 29.99 | 29.99 | [Bunnings](https://www.bunnings.com.au/search/products?q=practa%20heat%20gun) |
 | Optional: Jacquard Pearl Ex Pearl White 14 g, for a hint of shimmer | 1 | 10.40 | 10.40 | [Officeworks](https://officeworks.com.au/shop/officeworks/p/jacquard-pearl-ex-pigment-14g-pearl-white-rdjac1651) |
 
@@ -149,7 +149,7 @@ Price notes: Officeworks showed A$6.52 for Vintage White and Pure Orange; the Pu
 | Decision | Why |
 | --- | --- |
 | Tinted layer cast inside the ring, upside down on a silicone mould, ripples formed on its top face; clear poured flat over it (v4, Charlimit: ripples on top, clear over, mug unaffected, cast with the ring for an exact fit) | A mould only shapes the bottom of a pour, so the ring goes on it upside down. The tinted layer fits and locks in exactly, all 8 match, its underside levels flat for a clean view, and the clear gives the mug a flat top. Version 3's separate disc needed a ledge and had to be fitted and trimmed |
-| 4 clear rubber pads under the gate instead of a cork ring (7 December 2026, Charlimit: non-slip base) | Rubber grips glass, stone and sealed timber better than cork; 4 pads leave the see-through centre open to light, air gets under so it never suctions to a wet table, and nothing needs cutting. Cork stays as an option |
+| Flat cork ring under the gate as the non-slip base (7 December 2026, Charlimit: non-slip, flat, not bumpers; has cork on hand) | Sits flat and reads as a proper base, grips timber and laminate, and the open middle keeps the see-through centre clear. Clear rubber bumper pads were tried and dropped for the look |
 | Ripples ±0.6 mm, all the tint in the disc | Under clear epoxy the ripple surface nearly vanishes optically; the ripples show as deeper and lighter blue where the tinted layer is thicker or thinner |
 | Groove low in the inner wall; the lip seals on the mould | The tinted layer fills the groove as it is cast, so it can't push out, instead of relying on epoxy's grip on painted PETG. The lip's flat top on the mould's rim keeps epoxy off the painted gate |
 | Show glyphs from SGC.Alex's Commons drawings (v2) | You asked for the show's glyphs; these are traced from the prop, one per position, and the licence allows reuse with credit |
@@ -157,7 +157,7 @@ Price notes: Officeworks showed A$6.52 for Vintage White and Pure Orange; the Pu
 | 116 mm, PETG ring | Same size as the QMx set; PETG holds its shape under a hot mug |
 | Artko epoxy | Rated heat resistant to 80 °C, 1:1 mix, free delivery through Bunnings |
 
-Assumptions: the Kmart Scotch pads are the 12.7 mm SP950 (3M's AU page lists that size for the clear 20 pack; Kmart's page doesn't give one); the Commons file order (01 to 39) is the order round the gate, starting under the top chevron; ±0.6 mm ripples in a 2.3 mm tinted layer give enough colour change to read clearly under the clear (check on the test coaster; raise RIPPLE\_A or the tint if they're faint); the master's sealed surface lets platinum silicone cure (the test patch checks it).
+Assumptions: the Commons file order (01 to 39) is the order round the gate, starting under the top chevron; cork is about 2 mm thick; ±0.6 mm ripples in a 2.3 mm tinted layer give enough colour change to read clearly under the clear (check on the test coaster; raise RIPPLE\_A or the tint if they're faint); the master's sealed surface lets platinum silicone cure (the test patch checks it).
 
 Open questions:
 
