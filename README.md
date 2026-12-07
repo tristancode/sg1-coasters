@@ -10,7 +10,7 @@ Build guide, paint spec and costing are in [docs/build-guide.md](docs/build-guid
 | `render.py` | Previews, dimensioned drawing and glyph sheet in `previews/` |
 | `bambu3mf.py`, `bambu_project_settings.config` | Bambu Studio project writer and settings, from `tristancode/3d-print-settings` |
 | `cork_template.py` / `cork_template.svg` | A4 cutting template for the cork backing rings (114 mm outside, 88 mm inside) |
-| `holder.py`, `render_holder.js` | The display holder for the 8 coasters, and its previews (three.js in headless Chromium) |
+| `holder.py`, `render_holder.js` | The display holder, 4 coasters each (print two for 8), and its previews (three.js in headless Chromium) |
 | `holder.stl`, `holder.3mf`, `holder.txt` | Holder print files, and its sizes and fit check |
 | `sg1_coaster.stl` | One ring |
 | `mould_master.stl`, `mould_master.3mf` | Master for the silicone mould: rippled pit, lip seat and gate relief, with its own pouring box |

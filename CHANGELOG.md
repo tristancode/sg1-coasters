@@ -4,8 +4,9 @@ Only version 4 is in this repo. Versions 1 to 3 were never committed; they are s
 
 ## Holder (7 December 2026)
 
-- New upright display rack for the 8 coasters (holder.py, holder.stl, holder.3mf): curved cradle, fins on the outer gate band only, coasters lean back 10° and step up towards the back, ramp at the front, Abydos address on the plinth sides.
-- Slots sized for a flat cork backing up to 3.5 mm (Charlimit prefers flat cork to rubber pads), checked in the model against 8 placed coasters.
+- New upright display rack for the coasters (holder.py, holder.stl, holder.3mf): curved cradle, fins on the outer gate band only, coasters lean back 10° and step up towards the back, ramp at the front, Abydos address on the plinth sides.
+- Slots sized for a flat cork backing up to 3.5 mm (Charlimit prefers flat cork to rubber pads), checked in the model against the placed coasters.
+- Revised the same day (Charlimit: stop the front one falling out, make it a set of 4): 4 slots per holder, print two for 8; a full fin in front of the first coaster instead of the low stop; lean increased from 10° to 15°.
 
 ## v4 (1 December 2026), first commit
 

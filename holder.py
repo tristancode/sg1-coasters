@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-Stargate coaster holder: a display rack for the 8 coasters, standing up like gates.
+Stargate coaster holder: a display rack for a set of 4 coasters (print two for 8), standing up like gates.
 
-The coasters stand on edge in a curved cradle, leaning back 10 degrees against thin fins, and step up
+The coasters stand on edge in a curved cradle, leaning back 15 degrees against thin fins, and step up
 towards the back so every gate shows over the one in front. The fins only touch the outer gate band
-(r > 45 mm), so the see-through centre stays clear and the front coaster shows its whole face.
+(r > 45 mm), so the see-through centre stays clear. A full fin in front of the first coaster
+as well as behind each one, plus the lean, keeps them from tipping forward.
 A short ramp runs up to the front gate, and the plinth sides carry the Abydos address in the show glyphs.
 
 Prints flat on its base, no supports. Slots clear coasters up to 11.3 mm thick, so a cork backing up to 3.5 mm fits.
@@ -13,7 +14,7 @@ Outputs (regenerated from this file, never edited by hand):
   holder.stl          the holder
   holder.3mf          Bambu Studio project, holder centred on the plate
   holder.txt          sizes, filament estimate and the fit check
-  previews/_mesh/*.stl  the 8 coasters, cork and epoxy in place, for render_holder.js (git-ignored)
+  previews/_mesh/*.stl  the coasters, cork and epoxy in place, for render_holder.js (git-ignored)
 Run:  python3 holder.py      (needs numpy, shapely, manifold3d; reads sg1_coaster.stl for the fit check)
       node render_holder.js  previews/holder_*.png
 """
@@ -28,7 +29,7 @@ sys.path.insert(0, _HERE)
 import sg1_coaster as c
 
 # ============================ PARAMETERS (mm) ============================
-N_SLOT    = 8
+N_SLOT    = 4          # one set of 4; print two for the 8
 COASTER_R = 58.6         # coaster outside radius incl. the chevrons (sg1_coaster.py: R_OUT 58 + WRAP)
 COASTER_T = c.Z_CHEV_V   # 7.8: chevron frames are the thickest part of the face
 CORK_T    = 3.5          # flat cork ring under the coaster (2 mm sheet planned; up to 3.5 allowed)
@@ -36,12 +37,11 @@ CORK_RO, CORK_RI = 57.0, 44.0   # cork ring outside / inside radius (cork_templa
 SLOT      = 12.5         # gap between fins: 7.8 + 3.5 cork + 1.2 play
 FIN_T     = 2.4          # fin thickness (6 lines of a 0.4 mm nozzle)
 BACK_T    = 3.2          # back fin
-LIP_T     = 2.4          # front stop
-TILT      = 10.0         # coasters lean back this far (deg); the cradle rises towards the back as a result
+FRONT_T   = 3.2          # front fin: same shape as the others, so the front coaster can't tip out
+TILT      = 15.0         # coasters lean back this far (deg); the cradle rises towards the back as a result
 CRADLE_R  = 59.4         # cradle radius: coaster + 0.8 play
 FIN_IN    = 45.0         # fins reach in to this radius (glyph track starts at 43, see-through at 41.5)
 FIN_ANG   = 70.0         # fins span +/- this angle from the bottom of the coaster (up to 44 mm high at the sides)
-LIP_IN, LIP_ANG = 52.0, 14.0   # front stop: only the outer band, between the two lower chevrons
 W         = 100.0        # plinth width (across the coaster face)
 PLINTH_H  = 10.0         # plinth height (carries the glyph rows)
 CRADLE_H  = 14.0         # cradle block above the lowest point of the cradle
@@ -60,7 +60,7 @@ SEG       = 179
 BED       = 256.0
 # ========================================================================
 
-L_STACK = LIP_T + N_SLOT * SLOT + (N_SLOT - 1) * FIN_T + BACK_T   # along the stack (tilted frame)
+L_STACK = FRONT_T + N_SLOT * SLOT + (N_SLOT - 1) * FIN_T + BACK_T   # along the stack (tilted frame)
 ROT = Manifold  # alias for readability below
 
 
@@ -81,7 +81,7 @@ def to_cs(geom):
 
 def in_frame(m):
     """Slot frame -> world. Slot frame: u along the stack (front to back), y across, w up the coaster
-    face, with w = 0 at the bottom of the cradle and u = 0 at the front of the front stop.
+    face, with w = 0 at the bottom of the cradle and u = 0 at the front of the front fin.
     The frame is tilted back by TILT and lifted so the front of the cradle floor is FLOOR0 above the plinth."""
     return m.rotate([0, -TILT, 0]).translate([0, 0, PLINTH_H + FLOOR0])
 
@@ -106,7 +106,7 @@ def fin_shape(r_in, ang, r_out=80.0):
 
 def slot_u(i):
     """Front (u) of slot i."""
-    return LIP_T + i * (SLOT + FIN_T)
+    return FRONT_T + i * (SLOT + FIN_T)
 
 
 def chamfered_box(x0, x1, y0, y1, z0, z1, ch):
@@ -166,7 +166,7 @@ def build():
     cyl = Manifold.cylinder(L_STACK + 40, CRADLE_R, CRADLE_R, SEG).rotate([0, 90, 0]).translate([-20, 0, CRADLE_R])
     drain = Manifold.cube([L_STACK + 40, DRAIN_W, DRAIN_D * 2]).translate([-20, -DRAIN_W / 2, -DRAIN_D])
     body = base - in_frame(cyl) - in_frame(drain)
-    # fins (between slots and at the back) and the front stop
+    # fins (between slots at the back and at the front)
     adds = []
     fin = fin_shape(FIN_IN, FIN_ANG)
     for i in range(1, N_SLOT):
@@ -174,7 +174,7 @@ def build():
         adds.append(yw_prism(fin, u, u + FIN_T))
     u = slot_u(N_SLOT) - FIN_T
     adds.append(yw_prism(fin_shape(FIN_IN, FIN_ANG + 10), u, u + BACK_T))
-    adds.append(yw_prism(fin_shape(LIP_IN, LIP_ANG), 0, LIP_T))
+    adds.append(yw_prism(fin, 0, FRONT_T))
     fins = in_frame(Manifold.batch_boolean(adds, 0)) ^ Manifold.cube([1000, W, 1000]).translate([-500, -W / 2, 0])
     body = body + (fins - in_frame(drain))
     body = Manifold.batch_boolean([body] + glyph_rows(x0 + 4, x1 - 4), 0)
@@ -233,7 +233,7 @@ def main():
     write_bambu_project(os.path.join(_HERE, "holder.3mf"),
                         [("Holder", [("Coaster holder", V0, F, ((BED - size[0]) / 2, (BED - size[1]) / 2))])],
                         title="Stargate coaster holder")
-    # fit check: the 8 coasters with cork, in their slots, must not touch the holder
+    # fit check: the coasters with cork, in their slots, must not touch the holder
     coaster = read_stl(os.path.join(_HERE, "sg1_coaster.stl"))
     hits, placed_all, corks, discs = [], [], [], []
     disc = Manifold.cylinder(c.Z_CLEAR - c.Z_DISC_B, c.R_POOL + 0.1, c.R_POOL + 0.1, 120).translate([0, 0, c.Z_DISC_B])

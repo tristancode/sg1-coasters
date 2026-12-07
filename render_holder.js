@@ -1,5 +1,5 @@
 // Previews of the coaster holder, rendered with three.js in headless Chromium.
-//   previews/holder_with_coasters.png   the 8 coasters in the holder, from the front
+//   previews/holder_with_coasters.png   the 4 coasters in the holder, from the front
 //   previews/holder_empty.png           the holder alone, showing the fins, ramp and glyph row
 //   previews/holder_side.png            side view: the lean and the step up towards the back
 // Run after holder.py:  npm install three playwright  (once), then  node render_holder.js
@@ -10,9 +10,9 @@ const THREE_DIR = path.dirname(path.dirname(require.resolve('three', { paths: [H
 
 const COL = { holder: 0x4b5153, ring: 0x5d6466, cork: 0xb08a5a, epoxy: 0x2f7fd8, bg: 0xecebe6 };
 const VIEWS = [
-  { file: 'holder_with_coasters.png', meshes: ['holder', 'coasters', 'cork', 'epoxy'], cam: [-260, -200, 190], look: [75, 0, 55] },
-  { file: 'holder_empty.png', meshes: ['holder'], cam: [-170, -190, 150], look: [70, 0, 20] },
-  { file: 'holder_side.png', meshes: ['holder', 'coasters', 'cork', 'epoxy'], cam: [75, -380, 70], look: [75, 0, 70], ortho: 105 },
+  { file: 'holder_with_coasters.png', meshes: ['holder', 'coasters', 'cork', 'epoxy'], cam: [-230, -190, 180], look: [50, 0, 55] },
+  { file: 'holder_empty.png', meshes: ['holder'], cam: [-150, -170, 140], look: [45, 0, 25] },
+  { file: 'holder_side.png', meshes: ['holder', 'coasters', 'cork', 'epoxy'], cam: [50, -380, 70], look: [50, 0, 70], ortho: 95 },
 ];
 
 const page_html = `<!DOCTYPE html><html><body style="margin:0">

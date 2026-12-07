@@ -116,23 +116,23 @@ Clean off strings, wash and dry. Prime, base, wash, drybrush, edge highlight and
 
 ## Holder
 
-An upright display rack for the 8 coasters, standing up like gates. Each coaster stands on edge in a curved cradle and leans back 10° against a thin fin, and the cradle rises towards the back so every gate shows over the one in front. The fins only touch the outer gate band (more than 45 mm from the centre), so the see-through centre stays clear, and the front coaster shows its whole face behind a low stop. A short ramp with raised treads leads up to the front gate, and both sides of the plinth carry the Abydos address (glyphs 27, 7, 15, 32, 12, 30 and the point of origin, as dialled in season 1, numbered as the Commons files).
+An upright display rack for a set of 4 coasters; print two for all 8. Each coaster stands on edge in a curved cradle and leans back 15° against a thin fin, and the cradle rises towards the back so every gate shows over the one in front. There is a fin in front of the first coaster as well as behind each one, so with the lean none of them can tip forward or fall out. The fins only touch the outer gate band (more than 45 mm from the centre), so the see-through centres stay clear. A short ramp with raised treads leads up to the front gate, and both sides of the plinth carry the Abydos address (glyphs 27, 7, 15, 32, 12, 30 and the point of origin, as dialled in season 1, numbered as the Commons files).
 
 | | Size | Notes |
 |---|---|---|
-| Holder | about 152 × 101 × 85 mm | Prints flat on its base, no supports |
-| Slots | 8 × 12.5 mm, fins 2.4 mm | Fits a 7.8 mm coaster plus a flat cork backing up to 3.5 mm, with 1.2 mm play |
-| With coasters | about 130 mm tall at the front, 148 mm at the back | |
+| Holder | about 97 × 101 × 79 mm | Prints flat on its base, no supports |
+| Slots | 4 × 12.5 mm, fins 2.4 mm, front and back fins 3.2 mm | Fits a 7.8 mm coaster plus a flat cork backing up to 3.5 mm, with 1.2 mm play |
+| With coasters | about 129 mm tall at the front, 141 mm at the back | |
 
-The model (holder.py) checks the fit: it places 8 coasters, each with a 114/88 mm cork ring 3.5 mm thick, in the slots and confirms none of them touches the holder (holder.txt).
+The model (holder.py) checks the fit: it places 4 coasters, each with a 114/88 mm cork ring 3.5 mm thick, in the slots and confirms none of them touches the holder (holder.txt).
 
-![The 8 coasters in the holder](../previews/holder_with_coasters.png)
+![4 coasters in the holder](../previews/holder_with_coasters.png)
 
 ![The holder empty: fins, ramp and the address on the side](../previews/holder_empty.png)
 
-![Side view: the coasters lean back and step up towards the back](../previews/holder_side.png)
+![Side view: the coasters lean back between fins and step up towards the back](../previews/holder_side.png)
 
-**Print:** holder.3mf (the saved PLA profile is fine: the holder never gets hot). 0.2 mm layers, 3 walls, 15% gyroid, no supports; roughly 200 to 250 g of filament (check the slicer's figure). Paint it with the gates' base coat, wash and drybrush if you want it to match. Put the coasters away dry: a groove along the bottom of the cradle lets any drips run out of the front.
+**Print:** holder.3mf (the saved PLA profile is fine: the holder never gets hot). 0.2 mm layers, 3 walls, 15% gyroid, no supports; roughly 110 to 140 g of filament each (check the slicer's figure); print two for the 8. Paint it with the gates' base coat, wash and drybrush if you want it to match. Put the coasters away dry: a groove along the bottom of the cradle lets any drips run out of the front.
 
 ## Costing
 
