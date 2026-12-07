@@ -8,6 +8,7 @@ Only version 4 is in this repo. Versions 1 to 3 were never committed; they are s
 - Slots sized for a flat cork backing up to 3.5 mm (Charlimit prefers flat cork to rubber pads), checked in the model against the placed coasters.
 - Revised the same day (Charlimit: stop the front one falling out, make it a set of 4): 4 slots per holder, print two for 8; a full fin in front of the first coaster instead of the low stop; lean increased from 10° to 15°.
 - Fixed the lean direction (Charlimit: they still leaned forward). Tilting the whole cradle as one cylinder had put the tops towards the front; each slot now has its own tilted cradle, leaning back 15°, stepped 4 mm up from the one in front.
+- Two pockets underneath for M16 nuts as optional ballast (Charlimit has spares); holder.txt now reports the centre of mass against the footprint.
 
 ## v4 (1 December 2026), first commit
 

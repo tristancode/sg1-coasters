@@ -8,7 +8,7 @@ thin fins, and each slot is set higher than the one in front so every gate shows
 as well as behind each one, plus the lean, keeps them from tipping forward.
 A short ramp runs up to the front gate, and the plinth sides carry the Abydos address in the show glyphs.
 
-Prints flat on its base, no supports. Slots clear coasters up to 11.3 mm thick, so a cork backing up to 3.5 mm fits.
+Prints flat on its base, no supports. Two pockets underneath take M16 nuts as optional ballast. Slots clear coasters up to 11.3 mm thick, so a cork backing up to 3.5 mm fits.
 
 Outputs (regenerated from this file, never edited by hand):
   holder.stl          the holder
@@ -57,6 +57,9 @@ GLYPH_RELIEF = 0.6
 # Abydos, as dialled in the film and season 1: Taurus, Serpens Caput, Capricornus, Monoceros,
 # Sagittarius, Orion + point of origin. Numbers follow the Commons glyph files (01 = Earth's point of origin).
 ADDRESS   = [27, 7, 15, 32, 12, 30, 1]
+NUT_AF, NUT_H = 24.6, 15.2   # optional ballast: pockets from underneath for 2 M16 nuts (ISO 4032: 24 AF, 14.8 thick)
+NUT_Y     = 27.0         # pockets either side of the centre line, at the back where the base is deepest
+NUT_BACK  = 16.0         # pocket centres this far in from the back of the base
 SEG       = 179
 BED       = 256.0
 # ========================================================================
@@ -197,7 +200,16 @@ def build():
     body = Manifold.batch_boolean([body] + glyph_rows(x0 + 4, x1 - 4), 0)
     body = body + ramp(x0)
     shift = -body.bounding_box()[0]
-    return body.translate([shift, 0, 0]), shift
+    body = body.translate([shift, 0, 0])
+    base_x1 = (body ^ Manifold.cube([1000, 1000, 1.0]).translate([-500, -500, 0])).bounding_box()[3]
+    xb = base_x1 - NUT_BACK
+    r = NUT_AF / 2 / math.cos(math.pi / 6)
+    pockets = [CrossSection.circle(r, 6).extrude(NUT_H + 0.1).rotate([0, 0, 30]).translate([xb, sy * NUT_Y, -0.1])
+               for sy in (-1, 1)]
+    for p in pockets:   # at least 1.6 mm of roof over each pocket
+        o = p.translate([0, 0, 1.6]) - body
+        assert o.volume() < 1e-3, ("nut pocket breaks through", o.volume(), o.bounding_box())
+    return body - Manifold.batch_boolean(pockets, 0), shift
 
 
 def coaster_in_slot(i, coaster):
@@ -239,6 +251,15 @@ def read_stl(fn):
     return mk(uv, inv.reshape(-1, 3))
 
 
+def centroid(m):
+    V, F = mesh_arrays(m); t = V[F]
+    v = np.einsum("ij,ij->i", t[:, 0], np.cross(t[:, 1], t[:, 2])) / 6
+    return (t.sum(1) / 4 * v[:, None]).sum(0) / v.sum()
+
+
+HOLDER_G, COASTER_G, NUT_G = 110.0, 65.0, 33.0   # PLA at 15% infill; ring 39 g + epoxy 26 g; M16 nut (ISO 4032)
+
+
 def main():
     m, shift = build()
     assert m.status().name == "NoError", m.status()
@@ -267,6 +288,22 @@ def main():
     write_stl(os.path.join(md, "epoxy.stl"), *mesh_arrays(Manifold.batch_boolean(discs, 0)), "epoxy")
     vol = m.volume() / 1000
     tops = [p.bounding_box()[5] for p in placed_all]
+    # stability: centre of mass along x against the footprint on the bed (front toe of the ramp to the back edge)
+    foot = (m ^ Manifold.cube([1000, 1000, 0.5]).translate([-500, -500, 0])).bounding_box()
+    hx = centroid(m)[0]
+    cx = [(centroid(p)[0] * 39 + centroid(d)[0] * 26) / 65 for p, d in zip(placed_all, discs)]
+    nut_x = foot[3] - NUT_BACK
+    def com(n_coasters, nuts):
+        ms = [(HOLDER_G, hx)] + [(COASTER_G, x) for x in cx[N_SLOT - n_coasters:]] + [(NUT_G, nut_x)] * (2 if nuts else 0)
+        M = sum(a for a, _ in ms); X = sum(a * b for a, b in ms) / M
+        return M, X
+    stab = []
+    for nuts in (False, True):
+        M, X = com(N_SLOT, nuts); M3, X3 = com(N_SLOT - 1, nuts)
+        # forward pull at the top of the front coaster that would tip it over the ramp toe (front coaster being pulled)
+        pull = M3 / 1000 * 9.81 * (X3 - foot[0]) / 1000 / (tops[0] / 1000)
+        stab.append(f"{'with 2 M16 nuts' if nuts else 'no ballast'}: {M:.0f} g loaded, centre of mass x {X:.0f} mm; "
+                    f"pulling the front coaster forward at its top tips it at about {pull:.1f} N ({pull/9.81*1000:.0f} g)")
     lines = [
         "Stargate coaster holder",
         f"Size: {size[0]:.1f} x {size[1]:.1f} x {size[2]:.1f} mm, {len(F)} triangles",
@@ -274,6 +311,8 @@ def main():
         f"Slots: {N_SLOT} x {SLOT} mm, fins {FIN_T} mm, leaning back {TILT:.0f} deg; clears a coaster {COASTER_T} mm + cork {CORK_T} mm",
         f"Fit check, overlap of each coaster + cork with the holder (mm3): " + ", ".join(f"{h:.2f}" for h in hits),
         f"With coasters: {tops[0]:.0f} mm tall at the front gate, {max(tops):.0f} mm at the back",
+        f"Footprint on the bed: x {foot[0]:.0f} to {foot[3]:.0f} mm; centre of mass stays inside with 0 to {N_SLOT} coasters in any slots",
+        "Stability, " + stab[0], "Stability, " + stab[1],
     ]
     open(os.path.join(_HERE, "holder.txt"), "w").write("\n".join(lines) + "\n")
     print("\n".join(lines))

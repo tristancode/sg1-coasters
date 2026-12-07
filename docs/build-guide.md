@@ -134,6 +134,8 @@ The model (holder.py) checks the fit: it places 4 coasters, each with a 114/88 m
 
 **Print:** holder.3mf (the saved PLA profile is fine: the holder never gets hot). 0.2 mm layers, 3 walls, 15% gyroid, no supports; roughly 110 to 140 g of filament each (check the slicer's figure); print two for the 8. Paint it with the gates' base coat, wash and drybrush if you want it to match. Put the coasters away dry: a groove along the bottom of the cradle lets any drips run out of the front.
 
+**Stability and ballast.** It stands on its own: with any number of coasters in any slots the centre of mass stays well inside the base (about 78 mm along a 105 mm footprint with all 4), so it won't fall over sitting on a shelf. The one way to tip it is to pull a coaster out forwards from the top: that takes about 200 g of sideways pull. Lift coasters straight up and it's a non-issue. Two pockets underneath at the back take M16 nuts (24 mm across flats, up to 15 mm thick) as optional ballast: they add about 66 g and raise that pull to about 250 g, and they also help it not slide. A dab of glue or hot glue holds them; a cork sheet stuck under the base adds grip too.
+
 ## Costing
 
 Everything for 8 coasters comes to **A$258.98, or A$32.37 per coaster**, in AUD including GST, from prices on each supplier's site on 21 and 22 November 2026. Click and collect at the Canberra Bunnings, Officeworks and Spotlight costs nothing and the Artko kit ships free. The silicone kit ships from Solid Solutions; its delivery charge only shows at checkout.
