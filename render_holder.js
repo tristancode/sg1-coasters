@@ -1,6 +1,7 @@
 // Previews of the coaster holder, rendered with three.js in headless Chromium.
 //   previews/holder_with_coasters.png   the 4 coasters in the holder, from the front
 //   previews/holder_empty.png           the holder alone, showing the fins, ramp and glyph row
+//   previews/holder_black.png           the same in black filament
 //   previews/holder_side.png            side view: the lean and the step up towards the back
 // Run after holder.py:  npm install three playwright  (once), then  node render_holder.js
 const fs = require('fs'), path = require('path');
@@ -11,6 +12,7 @@ const THREE_DIR = path.dirname(path.dirname(require.resolve('three', { paths: [H
 const COL = { holder: 0x4b5153, ring: 0x5d6466, cork: 0xb08a5a, epoxy: 0x2f7fd8, bg: 0xecebe6 };
 const VIEWS = [
   { file: 'holder_with_coasters.png', meshes: ['holder', 'coasters', 'cork', 'epoxy'], cam: [-230, -190, 180], look: [50, 0, 55] },
+  { file: 'holder_black.png', meshes: ['holder', 'coasters', 'cork', 'epoxy'], cam: [-230, -190, 180], look: [50, 0, 55], holder: 0x1b1c1e },
   { file: 'holder_empty.png', meshes: ['holder'], cam: [-150, -170, 140], look: [45, 0, 25] },
   { file: 'holder_side.png', meshes: ['holder', 'coasters', 'cork', 'epoxy'], cam: [50, -380, 70], look: [50, 0, 70], ortho: 95 },
 ];
@@ -33,9 +35,10 @@ window.render = async (view, col) => {
   for (const name of view.meshes) {
     const url = name === 'holder' ? 'http://local/mesh/holder.stl' : 'http://local/mesh/_mesh/' + name + '.stl';
     const g = await loader.loadAsync(url); g.computeVertexNormals();
+    const c = name === 'holder' && view.holder !== undefined ? view.holder : col[name === 'coasters' ? 'ring' : name];
     const m = name === 'epoxy'
       ? new THREE.MeshPhysicalMaterial({ color: col.epoxy, transparent: true, opacity: 0.55, roughness: 0.05, metalness: 0, clearcoat: 1 })
-      : new THREE.MeshStandardMaterial({ color: col[name === 'coasters' ? 'ring' : name], roughness: name === 'cork' ? 0.95 : 0.6, metalness: name === 'cork' ? 0 : 0.15, flatShading: name === 'holder' });
+      : new THREE.MeshStandardMaterial({ color: c, roughness: name === 'cork' ? 0.95 : 0.6, metalness: name === 'cork' ? 0 : 0.15, flatShading: name === 'holder' });
     scene.add(new THREE.Mesh(g, m));
   }
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), new THREE.MeshStandardMaterial({ color: 0xd8cbb4, roughness: 0.9 }));
