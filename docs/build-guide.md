@@ -51,7 +51,7 @@ There are two prints: the gate ring (8 of them, plus a test) and one mould maste
 
 ![Sheet of the 39 show glyphs as modelled, numbered 1 to 39](../previews/glyph_sheet.png)
 
-**Files** (in this repo; see the [README](../README.md)): sg1\_coaster.stl and the single and 4-up Bambu 3MF projects for the ring; mould\_master.stl and mould\_master.3mf; cork\_template.svg (two 114/88 mm rings per A4 sheet); the source (sg1\_coaster.py, glyph\_import.py with the glyph images, render.py, bambu3mf.py); volumes.txt; and the previews.
+**Files** (in this repo; see the [README](../README.md)): sg1\_coaster.stl and the single and 4-up Bambu 3MF projects for the ring; mould\_master.stl and mould\_master.3mf; cork\_template.svg (two 114/88 mm rings per A4 sheet); holder.stl and holder.3mf for the holder; the source (sg1\_coaster.py, glyph\_import.py with the glyph images, render.py, bambu3mf.py, holder.py, render\_holder.js); volumes.txt; and the previews.
 
 ## Colour and paint spec
 
@@ -113,6 +113,28 @@ Clean off strings, wash and dry. Prime, base, wash, drybrush, edge highlight and
 1. Print cork\_template.svg at 100% (the check line should measure 100 mm) and cut 8 cork rings, 114 mm outside and 88 mm inside. Two fit on an A4 sheet.
 2. Stick one under each ring, clear of the disc, and press under a book for an hour.
 3. Leave the epoxy 7 days before hot drinks. Hand wash only, and keep out of direct sun to limit yellowing.
+
+## Holder
+
+An upright display rack for a set of 4 coasters; print two for all 8. Each coaster stands on edge in a curved cradle and leans back 15° (top towards the back) against the fin behind it, and each slot sits 4 mm higher than the one in front so every gate shows over the one in front. Each slot's floor slopes down to the back, so the coaster's foot settles against the back fin. There is a fin in front of the first coaster as well as behind each one, so with the lean none of them can tip forward or fall out. The fins only touch the outer gate band (more than 45 mm from the centre), so the see-through centres stay clear. A short ramp with raised treads leads up to the front gate, and both sides of the plinth carry the Abydos address (glyphs 27, 7, 15, 32, 12, 30 and the point of origin, as dialled in season 1, numbered as the Commons files).
+
+| | Size | Notes |
+|---|---|---|
+| Holder | about 116 × 101 × 71 mm | Prints flat on its base, no supports |
+| Slots | 4 × 12.5 mm, fins 2.4 mm, front and back fins 3.2 mm | Fits a 7.8 mm coaster plus a flat cork backing up to 3.5 mm, with 1.2 mm play |
+| With coasters | about 124 mm tall at the front, 136 mm at the back | |
+
+The model (holder.py) checks the fit: it places 4 coasters, each with a 114/88 mm cork ring 3.5 mm thick, in the slots and confirms none of them touches the holder (holder.txt).
+
+![4 coasters in the holder](../previews/holder_with_coasters.png)
+
+![The holder empty: fins, ramp and the address on the side](../previews/holder_empty.png)
+
+![Side view: the coasters lean back between fins and step up towards the back](../previews/holder_side.png)
+
+**Print:** holder.3mf (the saved PLA profile is fine: the holder never gets hot). 0.2 mm layers, 3 walls, 15% gyroid, no supports; roughly 110 to 140 g of filament each (check the slicer's figure); print two for the 8. Paint it with the gates' base coat, wash and drybrush if you want it to match. Put the coasters away dry: a groove along the bottom of the cradle lets any drips run out of the front.
+
+**Stability and ballast.** It stands on its own: with any number of coasters in any slots the centre of mass stays well inside the base (about 78 mm along a 105 mm footprint with all 4), so it won't fall over sitting on a shelf. The one way to tip it is to pull a coaster out forwards from the top: that takes about 200 g of sideways pull. Lift coasters straight up and it's a non-issue. Two pockets underneath at the back take M16 nuts (24 mm across flats, up to 15 mm thick) as optional ballast: they add about 66 g and raise that pull to about 250 g, and they also help it not slide. A dab of glue or hot glue holds them; a cork sheet stuck under the base adds grip too.
 
 ## Costing
 
