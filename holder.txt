@@ -1,5 +1,5 @@
 Stargate coaster holder
-Size: 115.5 x 101.2 x 70.8 mm, 8390 triangles
+Size: 115.5 x 101.2 x 70.8 mm, 7558 triangles
 Solid volume: 195.6 cm3 (243 g PLA, 248 g PETG at 100%; about 109 g PLA at 15% infill, 3 walls)
 Slots: 4 x 12.5 mm, fins 2.4 mm, leaning back 15 deg; clears a coaster 7.8 mm + cork 3.5 mm
 Fit check, overlap of each coaster + cork with the holder (mm3): 0.00, 0.00, 0.00, 0.00

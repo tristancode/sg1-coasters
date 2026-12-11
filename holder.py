@@ -64,6 +64,7 @@ SEG       = 179
 BED       = 256.0
 # ========================================================================
 
+PARTS = {}
 L_STACK = FRONT_T + N_SLOT * SLOT + (N_SLOT - 1) * FIN_T + BACK_T   # along the stack (tilted frame)
 ROT = Manifold  # alias for readability below
 
@@ -197,10 +198,14 @@ def build():
     for cyl, drain in voids:
         finm = finm - cyl - drain
     body = body + finm
-    body = Manifold.batch_boolean([body] + glyph_rows(x0 + 4, x1 - 4), 0)
-    body = body + ramp(x0)
+    glyphs = glyph_rows(x0 + 4, x1 - 4)
+    body = Manifold.batch_boolean([body] + glyphs, 0)
+    rmp = ramp(x0)
+    body = body + rmp
+    PARTS.update(fins=finm, glyphs=Manifold.batch_boolean(glyphs, 0), ramp=rmp)   # for paint previews
     shift = -body.bounding_box()[0]
     body = body.translate([shift, 0, 0])
+    for k in PARTS: PARTS[k] = PARTS[k].translate([shift, 0, 0])
     base_x1 = (body ^ Manifold.cube([1000, 1000, 1.0]).translate([-500, -500, 0])).bounding_box()[3]
     xb = base_x1 - NUT_BACK
     r = NUT_AF / 2 / math.cos(math.pi / 6)
@@ -286,6 +291,8 @@ def main():
     write_stl(os.path.join(md, "coasters.stl"), *mesh_arrays(Manifold.batch_boolean(placed_all, 0)), "coasters")
     write_stl(os.path.join(md, "cork.stl"), *mesh_arrays(Manifold.batch_boolean(corks, 0)), "cork")
     write_stl(os.path.join(md, "epoxy.stl"), *mesh_arrays(Manifold.batch_boolean(discs, 0)), "epoxy")
+    for k, part in PARTS.items():   # paintable parts, overlaid on the holder in the paint renders
+        write_stl(os.path.join(md, f"holder_{k}.stl"), *mesh_arrays(part), k)
     vol = m.volume() / 1000
     tops = [p.bounding_box()[5] for p in placed_all]
     # stability: centre of mass along x against the footprint on the bed (front toe of the ramp to the back edge)

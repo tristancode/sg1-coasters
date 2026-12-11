@@ -24,7 +24,7 @@ Needs Python 3 with `numpy shapely manifold3d scipy pillow matplotlib`:
 
     uv run --with numpy,shapely,manifold3d python sg1_coaster.py
     uv run --with numpy,shapely,manifold3d,scipy,pillow,matplotlib python render.py
-    uv run --with numpy,shapely,manifold3d python holder.py
+    uv run --with numpy,shapely,"manifold3d==3.2.1" python holder.py
     npm install three playwright && node render_holder.js
 
 The saved 3MF settings are the PLA profile from 3d-print-settings: choose PETG and 0.12 mm layers before slicing.

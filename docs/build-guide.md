@@ -136,6 +136,19 @@ The model (holder.py) checks the fit: it places 4 coasters, each with a 114/88 m
 
 **Stability and ballast.** It stands on its own: with any number of coasters in any slots the centre of mass stays well inside the base (about 78 mm along a 105 mm footprint with all 4), so it won't fall over sitting on a shelf. The one way to tip it is to pull a coaster out forwards from the top: that takes about 200 g of sideways pull. Lift coasters straight up and it's a non-issue. Two pockets underneath at the back take M16 nuts (24 mm across flats, up to 15 mm thick) as optional ballast: they add about 66 g and raise that pull to about 250 g, and they also help it not slide. A dab of glue or hot glue holds them; a cork sheet stuck under the base adds grip too.
 
+**Painting the holder.** Four schemes, all with the same coasters (renders: holder\_paint\_options.png, and one image per scheme):
+
+| Scheme | Body | Fins and ramp | Glyph row | Notes |
+|---|---|---|---|---|
+| 1. Gate match | Same dark slate base coat, wash and drybrush as the rings | Same, ramp a shade darker | Drybrushed light grey | Reads as part of the gate; uses the paints you already have |
+| 2. Gate room | Matte concrete grey | Gunmetal (black + silver, or a metallic gunmetal) | Dark grey or black | The gate sitting in the SGC: stands apart from the rings |
+| 3. Black and silver | Print in black filament, no base coat | Black fins, silver ramp | Silver | Least painting: only the ramp and glyphs |
+| 4. Black and chevron orange | Print in black filament | Very dark grey | Chevron orange, as on the lenses | Ties to the chevrons; the glyphs pop |
+
+The glyphs stand 0.6 mm proud, so a nearly dry brush dragged lightly across the sides picks them out without masking. Finish with the same satin clear as the rings. Paint the ramp before the body if the colours differ, then cut in along its edge.
+
+![Paint options](../previews/holder_paint_options.png)
+
 ## Costing
 
 Everything for 8 coasters comes to **A$258.98, or A$32.37 per coaster**, in AUD including GST, from prices on each supplier's site on 21 and 22 November 2026. Click and collect at the Canberra Bunnings, Officeworks and Spotlight costs nothing and the Artko kit ships free. The silicone kit ships from Solid Solutions; its delivery charge only shows at checkout.
