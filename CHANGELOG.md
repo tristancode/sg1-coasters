@@ -10,6 +10,7 @@ Only version 4 is in this repo. Versions 1 to 3 were never committed; they are s
 - Fixed the lean direction (Charlimit: they still leaned forward). Tilting the whole cradle as one cylinder had put the tops towards the front; each slot now has its own tilted cradle, leaning back 15°, stepped 4 mm up from the one in front.
 - Two pockets underneath for M16 nuts as optional ballast (Charlimit has spares); holder.txt now reports the centre of mass against the footprint.
 - Black render (holder\_black.png) and four paint schemes (holder\_paint\_*.png, holder\_paint\_options.png), from paintable parts that holder.py now writes for the renders.
+- Chosen scheme: gate grey with dusty copper glyphs (Charlimit, 11 December 2026), with a paint recipe from the existing paints and renders holder\_paint\_copper.png and a close-up.
 
 ## v4 (1 December 2026), first commit
 

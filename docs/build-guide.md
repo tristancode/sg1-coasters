@@ -149,6 +149,23 @@ The glyphs stand 0.6 mm proud, so a nearly dry brush dragged lightly across the 
 
 ![Paint options](../previews/holder_paint_options.png)
 
+**Chosen scheme (11 December 2026, Charlimit): gate grey with dusty copper glyphs.** The body, fins and ramp are painted exactly like the rings, and only the address row on each side is picked out in a muted copper.
+
+| Step | Paint | How |
+|---|---|---|
+| 1. Prime and base coat | As the rings (dark slate mix) | Whole holder; ramp can take a slightly darker mix |
+| 2. Wash | As the rings | Into the slot corners, along the fin roots, the ramp treads and around each glyph |
+| 3. Drybrush | As the rings | Fin tops, ramp treads, plinth edges |
+| 4. Dusty copper glyphs | Mix 3 parts Pure Orange, 1 part red, a touch of Pure Black (to make it brown), then 1 part of the slate base coat to dust it down | Nearly dry brush dragged lightly across the glyph tops only; two thin passes beat one heavy one |
+| 5. Copper glint (optional) | FolkArt Brushed Metallics Silver | The lightest drybrush on the glyph edges: silver over the orange-brown reads as worn copper |
+| 6. Seal | Same satin clear as the rings | Whole holder |
+
+Test the mix on a scrap print first: if it reads too bright, add more slate; if too brown, more orange. No new paints are needed.
+
+![Gate grey with dusty copper glyphs](../previews/holder_paint_copper.png)
+
+![Close-up of the copper address row](../previews/holder_paint_copper_glyphs.png)
+
 ## Costing
 
 Everything for 8 coasters comes to **A$258.98, or A$32.37 per coaster**, in AUD including GST, from prices on each supplier's site on 21 and 22 November 2026. Click and collect at the Canberra Bunnings, Officeworks and Spotlight costs nothing and the Artko kit ships free. The silicone kit ships from Solid Solutions; its delivery charge only shows at checkout.

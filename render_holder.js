@@ -3,6 +3,7 @@
 //   previews/holder_empty.png           the holder alone, showing the fins, ramp and glyph row
 //   previews/holder_black.png           the same in black filament
 //   previews/holder_paint_*.png         paint schemes (see PAINT below), with the coasters in
+//   previews/holder_paint_copper_glyphs.png  close-up of the copper glyph row (chosen scheme)
 //   previews/holder_side.png            side view: the lean and the step up towards the back
 // Run after holder.py:  npm install three playwright  (once), then  node render_holder.js
 const fs = require('fs'), path = require('path');
@@ -17,6 +18,7 @@ const PAINT = {
   gate:   { holder: P(0x4b5153), fins: P(0x4b5153), ramp: P(0x3c4244), glyphs: P(0x9aa2a5, 0.3, 0.5) },
   room:   { holder: P(0x8d8b85, 0.0, 0.95), fins: P(0x3b4045, 0.6, 0.45), ramp: P(0x3b4045, 0.6, 0.45), glyphs: P(0x2a2d30, 0.3, 0.6) },
   silver: { holder: P(0x1b1c1e, 0.1, 0.55), fins: P(0x1b1c1e, 0.1, 0.55), ramp: P(0xb9bfc0, 0.8, 0.35), glyphs: P(0xc8cdd0, 0.8, 0.3) },
+  copper: { holder: P(0x4b5153), fins: P(0x4b5153), ramp: P(0x3c4244), glyphs: P(0xb26c44, 0.45, 0.55) },
   chevron:{ holder: P(0x1b1c1e, 0.1, 0.55), fins: P(0x2c2f31, 0.3, 0.5), ramp: P(0x2c2f31, 0.3, 0.5), glyphs: P(0xff6a1a, 0.0, 0.4, ) },
 };
 const PARTS = ['holder_fins', 'holder_ramp', 'holder_glyphs'];
@@ -25,6 +27,8 @@ const VIEWS = [
   { file: 'holder_black.png', meshes: ['holder', 'coasters', 'cork', 'epoxy'], cam: [-230, -190, 180], look: [50, 0, 55], holder: 0x1b1c1e },
   ...Object.keys(PAINT).map(k => ({ file: `holder_paint_${k}.png`, meshes: ['holder', ...PARTS, 'coasters', 'cork', 'epoxy'],
     cam: [-215, -215, 150], look: [52, 0, 50], paint: PAINT[k] })),
+  { file: 'holder_paint_copper_glyphs.png', meshes: ['holder', ...PARTS, 'coasters', 'cork', 'epoxy'],
+    cam: [-60, -250, 120], look: [55, -40, 25], paint: PAINT.copper, fov: 26 },
   { file: 'holder_empty.png', meshes: ['holder'], cam: [-150, -170, 140], look: [45, 0, 25] },
   { file: 'holder_side.png', meshes: ['holder', 'coasters', 'cork', 'epoxy'], cam: [50, -380, 70], look: [50, 0, 70], ortho: 95 },
 ];
@@ -66,7 +70,7 @@ window.render = async (view, col) => {
   floor.position.z = -0.05; scene.add(floor);
   let cam;
   if (view.ortho) { const h = view.ortho; cam = new THREE.OrthographicCamera(-h * W / H, h * W / H, h, -h, 1, 2000); }
-  else cam = new THREE.PerspectiveCamera(30, W / H, 1, 3000);
+  else cam = new THREE.PerspectiveCamera(view.fov || 30, W / H, 1, 3000);
   cam.up.set(0, 0, 1); cam.position.set(...view.cam); cam.lookAt(...view.look);
   r.render(scene, cam);
   return r.domElement.toDataURL('image/png');
