@@ -110,7 +110,7 @@ Clean off strings, wash and dry. Prime, base, wash, drybrush, edge highlight and
 
 ### 6. Back and finish
 
-1. Print cork\_template.svg at 100% (the check line should measure 100 mm) and cut 8 cork rings, 114 mm outside and 88 mm inside. Two fit on an A4 sheet.
+1. Cut 8 cork rings, 114 mm outside and 88 mm inside; two fit on an A4 sheet. Easiest with the printed jig (cork\_jig.3mf, PLA, no supports): lay the cork on a cutting mat with the backing paper up, hold the jig down by its finger dips, and run a fresh craft-knife blade round the outside wall, then the inside wall, in two or three light passes with the blade upright against the wall. Without the jig, print cork\_template.svg at 100% (the check line should measure 100 mm) and cut along the lines.
 2. Stick one under each ring, clear of the disc, and press under a book for an hour.
 3. Leave the epoxy 7 days before hot drinks. Hand wash only, and keep out of direct sun to limit yellowing.
 
