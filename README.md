@@ -10,6 +10,7 @@ Build guide, paint spec and costing are in [docs/build-guide.md](docs/build-guid
 | `render.py` | Previews, dimensioned drawing and glyph sheet in `previews/` |
 | `bambu3mf.py`, `bambu_project_settings.config` | Bambu Studio project writer and settings, from `tristancode/3d-print-settings` |
 | `cork_template.py` / `cork_template.svg` | A4 cutting template for the cork backing rings (114 mm outside, 88 mm inside) |
+| `cork_jig.py`, `cork_jig.stl`, `cork_jig.3mf` | Printed cutting jig for the cork rings: run a craft knife round its outside and inside walls. `render_cork_jig.js` renders `previews/cork_jig*.png` |
 | `sg1_coaster.stl` | One ring |
 | `mould_master.stl`, `mould_master.3mf` | Master for the silicone mould: rippled pit, lip seat and gate relief, with its own pouring box |
 | `sg1_coaster_single.3mf` | Bambu Studio project, one ring (test print) |
