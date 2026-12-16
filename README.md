@@ -19,12 +19,20 @@ Build guide, paint spec and costing are in [docs/build-guide.md](docs/build-guid
 | `volumes.txt` | Sizes and epoxy and silicone volumes written by the model |
 | `previews/` | Renders, dimensioned drawing, mould section and glyph sheet; `ripples_compare.png` and `preview_finished_<variant>.png` for the ripple variants |
 | `docs/build-guide.md` | Design, paint spec, build guide and costing |
+| `poker_chip.py` | **Poker chip coaster**: 100 mm, flat face, edge-spot chevrons, same resin as v4 with the wavelets ripples. See [docs/poker-chip.md](docs/poker-chip.md) |
+| `poker_chip.stl`, `poker_chip_single.3mf`, `poker_chip_plate_4.3mf` | The chip, and Bambu Studio projects (one, and four on a plate) |
+| `mould_master_chip.stl`, `.3mf`, `volumes_chip.txt` | Its mould master (wavelets, 70 mm window) and its resin and silicone volumes |
+| `render_chip.py`, `render_chip.js` | Chip previews: top views, drawing and mould section; 3/4 views with three.js (`npm install three playwright`) |
 
 Needs Python 3 with `numpy shapely manifold3d scipy pillow matplotlib`:
 
     uv run --with numpy,shapely,manifold3d python sg1_coaster.py
     uv run --with numpy,shapely,manifold3d,scipy,pillow,matplotlib python render.py
     uv run --with numpy,shapely,manifold3d,scipy,pillow,matplotlib python ripple_variants.py
+    uv run --with numpy,shapely,manifold3d==3.2.1,scipy,pillow,matplotlib python poker_chip.py
+    uv run --with numpy,shapely,manifold3d==3.2.1,scipy,pillow,matplotlib python render_chip.py && node render_chip.js
+
+`manifold3d` 4.x dropped `FillRule`, which the models use: pin `manifold3d==3.2.1`.
 
 The saved 3MF settings are the PLA profile from 3d-print-settings: choose PETG and 0.12 mm layers before slicing.
 
