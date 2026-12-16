@@ -12,16 +12,28 @@ Build guide, paint spec and costing are in [docs/build-guide.md](docs/build-guid
 | `cork_template.py` / `cork_template.svg` | A4 cutting template for the cork backing rings (114 mm outside, 88 mm inside) |
 | `sg1_coaster.stl` | One ring |
 | `mould_master.stl`, `mould_master.3mf` | Master for the silicone mould: rippled pit, lip seat and gate relief, with its own pouring box |
+| `ripple_variants.py` | Alternative ripple patterns for the mould: `show` (uneven, off-centre, wobbly) and `wavelets` (an even field of small waves). Run it to regenerate the files below |
+| `mould_master_show.*`, `mould_master_wavelets.*`, `volumes_show.txt`, `volumes_wavelets.txt` | Mould masters for those patterns (same ring, steps and box as `mould_master`), and their volumes |
 | `sg1_coaster_single.3mf` | Bambu Studio project, one ring (test print) |
 | `sg1_coaster_plate_4.3mf` | Bambu Studio project, four rings on one plate |
 | `volumes.txt` | Sizes and epoxy and silicone volumes written by the model |
-| `previews/` | Renders, dimensioned drawing, mould section and glyph sheet |
+| `previews/` | Renders, dimensioned drawing, mould section and glyph sheet; `ripples_compare.png` and `preview_finished_<variant>.png` for the ripple variants |
 | `docs/build-guide.md` | Design, paint spec, build guide and costing |
+| `poker_chip.py` | **Poker chip coaster**: 100 mm, flat face, edge-spot chevrons, same resin as v4 with the wavelets ripples. See [docs/poker-chip.md](docs/poker-chip.md) |
+| `poker_chip.stl`, `poker_chip_single.3mf`, `poker_chip_plate_4.3mf` | The chip, and Bambu Studio projects (one, and four on a plate) |
+| `mould_master_chip.stl`, `.3mf`, `volumes_chip.txt` | Its mould master (wavelets, 70 mm window) and its resin and silicone volumes |
+| `mould_master_chip_4up.3mf` | 4-cavity master in one piece (212 mm, the most that fits the bed); pour two moulds from it to cast 8 at once. The STL (44 MB) is not committed: run `poker_chip.py` |
+| `render_chip.py`, `render_chip.js` | Chip previews: top views, drawing and mould section; 3/4 views with three.js (`npm install three playwright`) |
 
 Needs Python 3 with `numpy shapely manifold3d scipy pillow matplotlib`:
 
     uv run --with numpy,shapely,manifold3d python sg1_coaster.py
     uv run --with numpy,shapely,manifold3d,scipy,pillow,matplotlib python render.py
+    uv run --with numpy,shapely,manifold3d,scipy,pillow,matplotlib python ripple_variants.py
+    uv run --with numpy,shapely,manifold3d==3.2.1,scipy,pillow,matplotlib python poker_chip.py
+    uv run --with numpy,shapely,manifold3d==3.2.1,scipy,pillow,matplotlib python render_chip.py && node render_chip.js
+
+`manifold3d` 4.x dropped `FillRule`, which the models use: pin `manifold3d==3.2.1`.
 
 The saved 3MF settings are the PLA profile from 3d-print-settings: choose PETG and 0.12 mm layers before slicing.
 

@@ -1,0 +1,14 @@
+Stargate coaster, poker chip v1
+Size: 100.0 x 99.7 x 5.6 mm, 19900 triangles
+Solid volume: 20.7 cm3 (100% infill: 26 g PETG, 26 g PLA)
+Window: 70 mm, see-through; face 5.6 mm, clear top 4.6 mm (1.0 mm down)
+Ripples: wavelets, 2.01 to 3.20 mm (mean 2.60); clear over the highest crest 1.40 mm
+Ripple top at the wall: 2.39 mm or more (groove top is 2.0 mm)
+Tinted layer, cast in the chip upside down: 9.0 ml each, 72 ml for 8
+Clear to 4.6 mm: 7.7 ml each, 62 ml for 8
+Resin per coaster: 16.7 ml (mix about 10% extra)
+Mould master + box: 110 mm across, 10.7 mm tall, 50 cm3 solid (62 g PLA at 100%)
+Silicone per mould: 51 ml (fill the box to its rim)
+4-cavity master: 212 x 212 x 10.7 mm (bed 256), 226 cm3 solid (280 g PLA at 100%), 880268 triangles
+Silicone per 4-cavity mould: 227 ml; two moulds (8 chips at once): 454 ml
+Resin for 8 at once: tinted 72 ml, then clear 62 ml
