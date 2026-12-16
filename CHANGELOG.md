@@ -7,6 +7,7 @@ Only version 4 is in this repo. Versions 1 to 3 were never committed; they are s
 - New, smaller coaster in poker chip style beside v4: `poker_chip.py` -> `poker_chip.stl` / `.3mf`, `mould_master_chip.*`, `volumes_chip.txt`; renders from `render_chip.py` and `render_chip.js`. Write-up in `docs/poker-chip.md`.
 - 100 mm across, 70 mm window, one flat face at 5.6 mm. The 9 chevrons become edge spots recessed 0.5 mm on the face and down the side, each with a flush chevron V and lens; 2 edge stripes between each pair. The 39 show glyphs at 85% size stand flush in a recessed track, strokes kept at 0.63 mm.
 - Resin unchanged from v4 (same heights, groove and casting method) with the wavelets ripples: tinted 9.0 ml and clear 7.7 ml each; clear sits 1.0 mm below the face. Mould 51 ml of silicone, 1 mm relief only. Cork ring 98/72 mm.
+- 4-cavity mould master in one piece, `mould_master_chip_4up.3mf` (Charlimit: cast about 8 at a time, as many as fit, no tiles): 212 x 212 mm, the most that fits the 256 mm bed. 227 ml of silicone per mould; two moulds from the one master cast 8 at once (454 ml).
 
 ## v4, even small-wave ripple variant (6 December 2026)
 

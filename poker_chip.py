@@ -83,6 +83,11 @@ SIL_MIN   = g.SIL_MIN
 BOX_R     = R_OUT + 3.0
 BOX_WALL  = g.BOX_WALL
 BASE_T    = g.BASE_T
+# Multi-cavity mould: 2 x 2 cavities on one master (the most that fit the 256 mm bed). Cast two moulds
+# from it (or print it twice) and 8 chips cast at once.
+GANG_N    = 2        # cavities per side
+GANG_GAP  = 2.0      # silicone between neighbouring chips (edge to edge)
+GANG_EDGE = 3.0      # silicone round the outside of the outer chips
 # ========================================================================
 
 
@@ -194,6 +199,34 @@ def wavelets_top():
     rv._TOPS.clear()
     return rv.top_of("wavelets"), rv
 
+def gang_layout():
+    pitch = 2 * R_OUT + GANG_GAP
+    off = (GANG_N - 1) * pitch / 2
+    centres = [(i * pitch - off, j * pitch - off) for j in range(GANG_N) for i in range(GANG_N)]
+    return pitch, centres
+
+def build_gang_master(single, H):
+    """GANG_N x GANG_N cavities from the single master: each cavity is the single master inside the
+    chip's footprint; between and round them the face is at the relief level; the box follows the
+    rounded outline of the chips (hull of circles R_OUT + GANG_EDGE), wall BOX_WALL thick."""
+    from manifold3d import CrossSection
+    pitch, centres = gang_layout()
+    rc = pitch / 2                                          # cavities meet half-way between chips
+    floor_z = H - SIL_MIN                                   # relief level of the master
+    cyl = lambda r, z0, z1: CrossSection.circle(r, SEG).extrude(z1 - z0).translate([0, 0, z0])
+    hull = lambda r: CrossSection.batch_hull([CrossSection.circle(r, SEG).translate([x, y]) for x, y in centres])
+    r_in = R_OUT + GANG_EDGE
+    slab = hull(r_in).extrude(floor_z)
+    slab = Manifold.batch_boolean([slab] + [cyl(rc - 0.05, -1, floor_z + 1).translate([x, y, 0]) for x, y in centres],
+                                  OpType.Subtract)
+    cell = single ^ cyl(rc, -1, H + 1)                      # one cavity, no box wall
+    cells = [cell.translate([x, y, 0]) for x, y in centres]
+    wall = (hull(r_in + BOX_WALL) - hull(r_in)).extrude(H)
+    m = Manifold.batch_boolean([slab, wall] + cells, OpType.Add)
+    inner = hull(r_in).extrude(H)
+    sil_ml = (inner - m).volume() / 1000.0
+    return m, sil_ml
+
 def main():
     from bambu3mf import write_bambu_project
     out = _HERE
@@ -225,6 +258,17 @@ def main():
     write_bambu_project(os.path.join(out, "mould_master_chip.3mf"),
                         [("Mould master (chip)", [("Mould master chip", MV0, MF, (mc, mc))])],
                         title="Stargate poker chip mould master, wavelets")
+    # 4-cavity master
+    gm, gang_sil = build_gang_master(mm, H)
+    assert gm.status().name == "NoError", gm.status()
+    GV, GF = mesh_arrays(gm)
+    g.write_stl(os.path.join(out, "mould_master_chip_4up.stl"), GV, GF)
+    GV0 = GV - GV.min(0); gs = GV0.max(0)[:2]
+    assert gs.max() <= BED - 10, f"4-up master {gs} mm does not fit the {BED} mm bed"
+    gx = (BED - gs[0]) / 2
+    write_bambu_project(os.path.join(out, "mould_master_chip_4up.3mf"),
+                        [("Mould master 4-up", [("Mould master chip 4-up", GV0, GF, (gx, gx))])],
+                        title="Stargate poker chip mould master, 4 cavities")
     z, tinted, clear = rv.volumes(top)
     # silicone = box volume up to the rim minus the master inside it
     box_in = math.pi * BOX_R ** 2 * H
@@ -242,6 +286,10 @@ def main():
         f"Resin per coaster: {tinted + clear:.1f} ml (mix about 10% extra)",
         f"Mould master + box: {ms:.0f} mm across, {H:.1f} mm tall, {mm.volume()/1000:.0f} cm3 solid ({mm.volume()/1000*1.24:.0f} g PLA at 100%)",
         f"Silicone per mould: {sil:.0f} ml (fill the box to its rim)",
+        f"4-cavity master: {gs[0]:.0f} x {gs[1]:.0f} x {H:.1f} mm (bed {BED:.0f}), {gm.volume()/1000:.0f} cm3 solid "
+        f"({gm.volume()/1000*1.24:.0f} g PLA at 100%), {len(GF)} triangles",
+        f"Silicone per 4-cavity mould: {gang_sil:.0f} ml; two moulds (8 chips at once): {2*gang_sil:.0f} ml",
+        f"Resin for 8 at once: tinted {8*tinted:.0f} ml, then clear {8*clear:.0f} ml",
     ]
     open(os.path.join(out, "volumes_chip.txt"), "w").write("\n".join(lines) + "\n")
     print("\n".join(lines))

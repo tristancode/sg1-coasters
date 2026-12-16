@@ -22,6 +22,7 @@ Build guide, paint spec and costing are in [docs/build-guide.md](docs/build-guid
 | `poker_chip.py` | **Poker chip coaster**: 100 mm, flat face, edge-spot chevrons, same resin as v4 with the wavelets ripples. See [docs/poker-chip.md](docs/poker-chip.md) |
 | `poker_chip.stl`, `poker_chip_single.3mf`, `poker_chip_plate_4.3mf` | The chip, and Bambu Studio projects (one, and four on a plate) |
 | `mould_master_chip.stl`, `.3mf`, `volumes_chip.txt` | Its mould master (wavelets, 70 mm window) and its resin and silicone volumes |
+| `mould_master_chip_4up.3mf` | 4-cavity master in one piece (212 mm, the most that fits the bed); pour two moulds from it to cast 8 at once. The STL (44 MB) is not committed: run `poker_chip.py` |
 | `render_chip.py`, `render_chip.js` | Chip previews: top views, drawing and mould section; 3/4 views with three.js (`npm install three playwright`) |
 
 Needs Python 3 with `numpy shapely manifold3d scipy pillow matplotlib`:

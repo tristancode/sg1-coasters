@@ -2,6 +2,7 @@
 //   previews/chip_hero.png    finished chip on its cork, from above at an angle
 //   previews/chip_edge.png    low close-up of the edge spots and stripes wrapping down the side
 //   previews/chip_stack.png   four chips stacked like poker chips, beside one lying flat
+//   previews/chip_mould_4up.png  the 4-cavity mould master (needs mould_master_chip_4up.stl)
 //   previews/chip_vs_v4.png   the chip beside the v4 coaster (needs sg1_coaster.stl)
 // Run after poker_chip.py and render_chip.py (which makes the pool texture):
 //   npm install three playwright  (once), then  node render_chip.js
@@ -28,6 +29,7 @@ const VIEWS = [
   { file: 'chip_edge.png', chips: [[0, 0, 0, 0]], cam: [-35, -105, 30], look: [-4, -38, 4], fov: 30 },
   { file: 'chip_stack.png', chips: [[-58, 0, 0, 0], [-58, 0, 7.7, 20], [-58, 0, 15.4, 50], [-58, 0, 23.1, 75], [58, 0, 0, 0]],
     cam: [-40, -250, 150], look: [0, 0, 10], fov: 34 },
+  { file: 'chip_mould_4up.png', chips: [], master: 'mould_master_chip_4up.stl', cam: [-170, -260, 300], look: [0, 0, 0], fov: 34 },
   { file: 'chip_vs_v4.png', chips: [[-58, 0, 0, 0]], v4: [66, 0, 0], cam: [0, -230, 230], look: [5, 0, 0], fov: 34 },
 ];
 
@@ -65,6 +67,11 @@ window.render = async (view, PAINT, CHIP) => {
       grp.add(new THREE.Mesh(await geo(k === 'body' ? 'poker_chip.stl' : '_parts/chip_' + k + '.stl'), mat[k]));
     }
     grp.position.set(x, y, z + 2); grp.rotation.z = rot * Math.PI / 180; scene.add(grp);
+  }
+  if (view.master) {
+    const m = new THREE.Mesh(await geo(view.master), new THREE.MeshStandardMaterial({ color: 0xd9d4c8, roughness: 0.6, metalness: 0 }));
+    const box = new THREE.Box3().setFromObject(m); m.position.set(-(box.min.x + box.max.x) / 2, -(box.min.y + box.max.y) / 2, 0);
+    scene.add(m);
   }
   if (view.v4) {
     const g = new THREE.Group();
