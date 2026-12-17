@@ -4,7 +4,7 @@ Only version 4 is in this repo. Versions 1 to 3 were never committed; they are s
 
 ## Unreleased
 
-- Cork cutting jig (`cork_jig.py`, `.stl`, `.3mf`): a printed ring 113.6 mm outside, 88.4 mm inside, 12 mm tall. Lay it on the cork and run a craft knife round both walls; the 0.2 mm allowance each side makes the cork come out at 114 / 88 mm. Two finger dips on top, small foot chamfers against elephant's foot. About 38 g of PLA. The A4 paper template stays as the fallback.
+- Cork cutting jig (`cork_jig.py`, `.stl`, `.3mf`): a printed ring 113.6 mm outside, 88.4 mm inside, 7 mm tall (lowered from 12 mm on 17 December 2026 to save filament; still enough wall to keep the blade upright). Lay it on the cork and run a craft knife round both walls; the 0.2 mm allowance each side makes the cork come out at 114 / 88 mm. Two finger dips on top, small foot chamfers against elephant's foot. About 22 g of PLA. The A4 paper template stays as the fallback.
 
 ## v4 (1 December 2026), first commit
 
