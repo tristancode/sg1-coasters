@@ -3,7 +3,7 @@
 Printed cutting jig for the cork rings: a ring the same size as the cork ring (114 mm outside, 88 mm inside).
 
 Lay it on the cork, hold it down, and run a craft knife round the outside wall and then the inside wall.
-The walls are 12 mm tall so the blade stays upright, and the edges that touch the cork are sharp.
+The walls are 7 mm tall so the blade stays upright, and the edges that touch the cork are sharp.
 The jig is made 0.2 mm smaller outside and 0.2 mm bigger inside, because a craft-knife blade cuts
 about 0.2 mm out from the wall it runs along (half its thickness), so the cork comes out at 114 / 88 mm.
 
@@ -26,7 +26,7 @@ R_OUT, R_POOL = 58.0, 41.5               # sg1_coaster.py: coaster outside radiu
 CORK_D    = 2 * R_OUT - 2.0          # 114: 1 mm in from the coaster edge so the cork doesn't show
 CORK_DI   = 2 * (R_POOL + 2.5)       # 88: 2.5 mm clear of the pool wall (same as cork_template.py)
 KNIFE     = 0.2                        # blade cuts this far out from the wall it runs along
-H         = 12.0                       # wall height: tall enough to keep the blade upright
+H         = 7.0                        # wall height: enough to keep the blade upright, lower saves filament
 TOP_CH    = 1.0                        # chamfer on the top edges (comfort only)
 FOOT_CH   = 0.3                        # chamfer at the bed edges, cancels elephant's foot so the cutting edge stays true
 SEG       = 360
